@@ -7,6 +7,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/compliance', destination: '/terms', permanent: true },
+      // The insurer pilot invitation was briefly live at /insurers (PR 34).
+      { source: '/insurers', destination: '/pilot', permanent: true },
       // The booking page moved from /demo to /call when /demo became the product
       // walkthrough. Outreach links carry ?role=…; the query is passed through.
       // The value regex is required: OpenNext's router treats a query condition

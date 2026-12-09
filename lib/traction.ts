@@ -8,6 +8,7 @@ import sicLogo from "@/components/ui/logo/SIC-logo.png"
 import sftaLogo from "@/components/ui/logo/sfta_logo.png"
 import shsLogo from "@/components/ui/logo/shs_logo.svg"
 import sphLogo from "@/components/ui/logo/student-project-house.png"
+import bridgeLogo from "@/components/ui/logo/bridge.png"
 
 export type Backer = {
   name: string
@@ -58,6 +59,16 @@ export const backers: Backer[] = [
     sourceUrl: "https://ibsdf.ch/",
     inHero: true,
     logoClass: "h-12",
+  },
+  {
+    name: "BRIDGE Proof of Concept",
+    shortName: "BRIDGE",
+    logo: bridgeLogo,
+    relationship: "Grant",
+    description: "Proof of Concept grant. Joint programme of the Swiss National Science Foundation and Innosuisse.",
+    sourceUrl: "https://www.bridge.ch/",
+    inHero: false,
+    logoClass: "h-7",
   },
   {
     name: "Innosuisse Initial Coaching",
