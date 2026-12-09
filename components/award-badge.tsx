@@ -3,6 +3,7 @@ import Link from "next/link"
 import stamp from "@/components/ui/logo/ibsdf-stamp.png"
 import ventureKick from "@/components/ui/logo/venturekick-claim.png"
 import ventureKickWhite from "@/components/ui/logo/venturekick-claim-white.png"
+import bridge from "@/components/ui/logo/bridge.png"
 
 // The wins as award emblems (G2 / Wellfound pattern): a shield with the programme's
 // own mark, a ribbon in the programme's colour and the award name. Drawn in SVG,
@@ -48,6 +49,18 @@ const awards = {
     markClass: "mt-[14px] h-auto w-[104px]",
     ribbonText: "Winner",
     title: ["Venture Kick", "Stage 1"],
+  },
+  // BRIDGE blue (sampled from the official wordmark)
+  bridge: {
+    href: "https://www.bridge.ch/",
+    ariaLabel: "BRIDGE Proof of Concept grant, a joint programme of the Swiss National Science Foundation and Innosuisse",
+    ribbon: "#0b5fb0",
+    ribbonDark: "#084a8a",
+    ribbonFold: "#063561",
+    mark: bridge,
+    markClass: "mt-[18px] h-auto w-[96px]",
+    ribbonText: "Grant",
+    title: ["BRIDGE", "Proof of Concept"],
   },
 } satisfies Record<string, Award>
 
@@ -113,8 +126,8 @@ export function AwardBar() {
       </span>
       <span className="truncate">
         <span className="font-medium text-white">Winner</span>
-        <span className="hidden sm:inline"> of Venture Kick and Innovation Booster Sustainable Digital Finance</span>
-        <span className="sm:hidden"> · Venture Kick & Innovation Booster</span>
+        <span className="hidden sm:inline"> of Venture Kick and Innovation Booster · BRIDGE Proof of Concept grant</span>
+        <span className="sm:hidden"> · Venture Kick, Innovation Booster, BRIDGE</span>
       </span>
       <span className="hidden shrink-0 items-center gap-1 rounded-full border border-white/20 px-2.5 py-0.5 text-[12px] text-white transition-colors group-hover:border-white/40 sm:inline-flex">
         Learn more

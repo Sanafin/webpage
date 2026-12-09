@@ -67,7 +67,7 @@ const groups = [
       },
       {
         q: "What is the traction today?",
-        a: "Four signed letters of intent with Swiss care partners. A diabetes proof of concept with a Swiss cantonal hospital, now being implemented. Eight publications behind the model, and grant support from Innosuisse-funded programmes. No payer has committed money yet and no fee has been tested. Next milestones: one payer with a named budget owner, and the first francs committed.",
+        a: "Four signed letters of intent with Swiss care partners. A diabetes proof of concept with a Swiss cantonal hospital, now being implemented. Eight publications behind the model, and grant support from the BRIDGE Proof of Concept programme (Swiss National Science Foundation and Innosuisse) and from Innosuisse-funded programmes. No payer has committed money yet and no fee has been tested. Next milestones: one payer with a named budget owner, and the first francs committed.",
       },
       {
         q: "How do I get the deck?",
