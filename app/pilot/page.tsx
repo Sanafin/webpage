@@ -35,8 +35,7 @@ const steps = [
   { n: "03", title: "Agree and sign", text: "Both sides sign a non-binding letter of intent for a paid pilot. The clinic is paid only when the result is checked." },
 ]
 
-// Every programme behind the work, awards first, the Student Project House last.
-const awards = backers.filter((b) => b.relationship === "Award")
+// The two awards are the emblems; every other programme is a row, the Student Project House last.
 const programmes = backers.filter((b) => b.relationship !== "Award")
 
 // One calm column, built to be shared as a link in an outreach email: the invitation
@@ -112,7 +111,7 @@ export default function PilotPage() {
             </div>
 
             <ul className="mt-8 border-t border-[#ece7e2]">
-              {[...awards, ...programmes].map((b) => (
+              {programmes.map((b) => (
                 <li key={b.name} className="grid items-center gap-3 border-b border-[#ece7e2] py-4 sm:grid-cols-[10rem_1fr] sm:gap-8">
                   <div className="flex h-12 items-center">
                     <Image src={b.logo} alt={b.name} className={`${b.logoClass ?? "h-8"} w-auto max-w-[9.5rem] object-contain`} style={{ width: "auto" }} />
