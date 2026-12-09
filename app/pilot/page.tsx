@@ -7,21 +7,21 @@ import { CTA, site } from "@/lib/site"
 import { backers } from "@/lib/traction"
 
 const description =
-  "Pay for health, not visits. A clinic gets paid when patients get healthier, and an independent check confirms it. The 2027 pilot is funded. Swiss health insurers: join it. 55-second film inside."
+  "Join our 2027 pilot. We are looking for Swiss health insurers to test paying for health, not visits: a clinic gets paid when patients get healthier, and an independent check confirms it. Funded. 55-second film inside."
 
 export const metadata: Metadata = {
-  title: "Pay for health, not visits. Join our 2027 pilot",
+  title: "Join our 2027 pilot. We are looking for health insurers",
   description,
   alternates: { canonical: "/pilot" },
   openGraph: {
-    title: "Pay for health, not visits. Join our 2027 pilot | Sanafin",
+    title: "Join our 2027 pilot. We are looking for health insurers | Sanafin",
     description,
     url: "/pilot",
     images: [{ url: "/media/insurer-demo-poster.jpg", width: 1920, height: 1080, alt: "Title card of the Sanafin insurer demo: a teal and an amber marble on a brass rod, on cream linen" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pay for health, not visits. Join our 2027 pilot | Sanafin",
+    title: "Join our 2027 pilot. We are looking for health insurers | Sanafin",
     description,
     images: ["/media/insurer-demo-poster.jpg"],
   },
@@ -54,15 +54,16 @@ export default function PilotPage() {
       <main id="main" className="landing-page flex-grow pt-32 md:pt-40 pb-24">
         <div className="max-w-3xl mx-auto px-6">
           <section aria-labelledby="pilot-title">
-            <p className="text-[13px] text-[#766d67]">For Swiss health insurers</p>
+            <p className="text-[13px] text-[#766d67]">We are looking for Swiss health insurers</p>
             <h1 id="pilot-title" className="mt-3 font-display text-4xl sm:text-5xl leading-[1.08] text-[#1f1a17]">
-              Pay for health, not visits. <span className="text-[rgba(31,26,23,.45)]">Join our 2027 pilot.</span>
+              Join our 2027 pilot. <span className="text-[rgba(31,26,23,.45)]">Pay for health, not visits.</span>
             </h1>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-[#766d67]">
               A clinic gets paid when patients get healthier. An independent check confirms it. That is it.
             </p>
             <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-[#766d67]">
-              The pilot is funded. You bring the patients that matter to you. We build it around them.
+              The pilot is funded. We are now looking for health insurers to run it with. You bring the patients that
+              matter to you. We build it around them.
             </p>
           </section>
 
@@ -100,10 +101,10 @@ export default function PilotPage() {
 
           <section aria-labelledby="backing-title" className="mt-20">
             <h2 id="backing-title" className="font-display text-3xl sm:text-4xl leading-[1.1] text-[#1f1a17]">
-              Funded. Not promised.
+              Funded.
             </h2>
             <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-[#766d67]">
-              Born from an ETH Zurich doctorate. Three Swiss programmes fund the work. None owns a share.
+              Born from research at ETH Zurich and HSG. Three Swiss programmes fund the work.
             </p>
 
             <ul className="mt-8 border-t border-[#ece7e2]">
@@ -132,7 +133,7 @@ export default function PilotPage() {
 
           <section aria-labelledby="ask-title" className="mt-20">
             <h2 id="ask-title" className="font-display text-3xl sm:text-4xl leading-[1.1] text-[#1f1a17]">
-              In? Let&apos;s talk.
+              Insurers, let&apos;s talk.
             </h2>
             <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-[#766d67]">
               25 minutes. Tell us which patients matter and what proof you need. We bring the clinic, the numbers and the
