@@ -7,21 +7,21 @@ import { CTA, site } from "@/lib/site"
 import { backers } from "@/lib/traction"
 
 const description =
-  "Sanafin is preparing a 2027 pilot study where a clinic is paid for a health result, not for visits. Our grants fund the study. We invite Swiss health insurers to help shape it. 55-second film inside."
+  "Join our 2027 pilot. We are looking for Swiss health insurers to test paying for health, not visits: a clinic gets paid when patients get healthier, and an independent check confirms it. Funded. 55-second film inside."
 
 export const metadata: Metadata = {
-  title: "Help shape our 2027 pilot study",
+  title: "Join our 2027 pilot. We are looking for health insurers",
   description,
   alternates: { canonical: "/pilot" },
   openGraph: {
-    title: "Help shape our 2027 pilot study | Sanafin",
+    title: "Join our 2027 pilot. We are looking for health insurers | Sanafin",
     description,
     url: "/pilot",
     images: [{ url: "/media/insurer-demo-poster.jpg", width: 1920, height: 1080, alt: "Title card of the Sanafin insurer demo: a teal and an amber marble on a brass rod, on cream linen" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Help shape our 2027 pilot study | Sanafin",
+    title: "Join our 2027 pilot. We are looking for health insurers | Sanafin",
     description,
     images: ["/media/insurer-demo-poster.jpg"],
   },
@@ -29,14 +29,20 @@ export const metadata: Metadata = {
 
 // The three steps the film walks through, in the order they appear on screen.
 const steps = [
-  { n: "01", title: "Describe the programme", text: "The clinic says what it does, for whom, and what result it will measure. Sanafin turns that into a result you can check." },
-  { n: "02", title: "Price the outcome", text: "The clinic adds its real cost. You see what you pay today, what you would pay for the result, and what you save over the years." },
-  { n: "03", title: "Agree and sign", text: "Both sides sign a non-binding letter of intent for a paid pilot. The clinic is paid only when the result is checked." },
+  { n: "01", title: "Describe the care", text: "What the clinic does, for whom, and what should get better." },
+  { n: "02", title: "Price it", text: "The clinic names its cost. You see what you pay today, what you would pay for the result, and what you would save." },
+  { n: "03", title: "Sign", text: "A letter of intent. The clinic is paid when the result is confirmed." },
 ]
 
 // Only the three big ones: the two awards and the BRIDGE grant.
 const funders = ["Venture Kick", "Innovation Booster", "BRIDGE"]
 const backing = funders.map((n) => backers.find((b) => (b.shortName ?? b.name) === n)).filter((b) => b !== undefined)
+// One short line each, plainer than the shared descriptions in lib/traction.ts.
+const backingLine: Record<string, string> = {
+  "Venture Kick": "Stage 1 winner.",
+  "Innovation Booster": "Winner. CHF 20,000 from Innosuisse.",
+  BRIDGE: "Proof of Concept grant. Swiss National Science Foundation and Innosuisse.",
+}
 
 // One calm column, built to be shared as a link in an outreach email: the invitation
 // to the 2027 pilot study, the film, the three steps it shows, who stands behind the
@@ -48,24 +54,22 @@ export default function PilotPage() {
       <main id="main" className="landing-page flex-grow pt-32 md:pt-40 pb-24">
         <div className="max-w-3xl mx-auto px-6">
           <section aria-labelledby="pilot-title">
-            <p className="text-[13px] text-[#766d67]">For Swiss health insurers · 2027 pilot study</p>
+            <p className="text-[13px] text-[#766d67]">We are looking for Swiss health insurers</p>
             <h1 id="pilot-title" className="mt-3 font-display text-4xl sm:text-5xl leading-[1.08] text-[#1f1a17]">
-              Help shape our 2027 pilot study. <span className="text-[rgba(31,26,23,.45)]">Our grants fund it. You bring the questions.</span>
+              Join our 2027 pilot. <span className="text-[rgba(31,26,23,.45)]">Pay for health, not visits.</span>
             </h1>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-[#766d67]">
-              In the study, a clinic is paid for a health result, not for visits. The result is checked by an independent
-              evaluation before any money moves. We are now choosing which patient group, which result and which checks to
-              test, and we want insurers at the table from the start.
+              A clinic gets paid when patients get healthier. An independent check confirms it. That is it.
             </p>
             <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-[#766d67]">
-              Swiss innovation grants pay for the study, so joining does not mean committing a budget. It means telling us
-              what you would need to see before you would pay this way.
+              The pilot is funded. We are now looking for health insurers to run it with. You bring the patients that
+              matter to you. We build it around them.
             </p>
           </section>
 
           <section aria-labelledby="film-title" className="mt-16">
             <h2 id="film-title" className="text-[13px] text-[#766d67]">
-              How it works, in 55 seconds
+              55 seconds. See it work.
             </h2>
             <figure className="mt-3">
               <div className="overflow-hidden rounded-[18px] border border-[#e6dfd8] bg-[#1f1a17] shadow-[0_40px_100px_-40px_rgba(47,36,31,0.35)]">
@@ -80,8 +84,7 @@ export default function PilotPage() {
                 />
               </div>
               <figcaption className="mt-3 text-[13px] leading-relaxed text-[#766d67]">
-                Prototype with example data. The figures come from Sanafin&apos;s early health-economic model and are
-                estimates for discussion, not a quote.
+                Example data. Early estimates, not an offer.
               </figcaption>
             </figure>
 
@@ -98,11 +101,10 @@ export default function PilotPage() {
 
           <section aria-labelledby="backing-title" className="mt-20">
             <h2 id="backing-title" className="font-display text-3xl sm:text-4xl leading-[1.1] text-[#1f1a17]">
-              Who stands behind the work.
+              Funded.
             </h2>
             <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-[#766d67]">
-              Sanafin grew out of a doctorate at ETH Zurich on paying for prevention. The work is funded by three Swiss
-              innovation programmes. None of them holds a share in the company.
+              Born from research at ETH Zurich and HSG. Three Swiss programmes fund the work.
             </p>
 
             <ul className="mt-8 border-t border-[#ece7e2]">
@@ -122,7 +124,7 @@ export default function PilotPage() {
                       )}
                       <span className="text-[#766d67]"> · {b.relationship}</span>
                     </p>
-                    <p className="mt-0.5 text-[13px] leading-relaxed text-[#766d67]">{b.description}</p>
+                    <p className="mt-0.5 text-[13px] leading-relaxed text-[#766d67]">{backingLine[b.shortName ?? b.name] ?? b.description}</p>
                   </div>
                 </li>
               ))}
@@ -131,11 +133,11 @@ export default function PilotPage() {
 
           <section aria-labelledby="ask-title" className="mt-20">
             <h2 id="ask-title" className="font-display text-3xl sm:text-4xl leading-[1.1] text-[#1f1a17]">
-              Tell us what you would need to join.
+              Insurers, let&apos;s talk.
             </h2>
             <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-[#766d67]">
-              A 25-minute call with a founder is enough to start. You say which patient group matters to you and what proof
-              you would want. We bring the clinic, the model and the evaluation.
+              25 minutes. Tell us which patients matter and what proof you need. We bring the clinic, the numbers and the
+              check.
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
               <Link
@@ -150,7 +152,7 @@ export default function PilotPage() {
                 or write to {site.contactEmail}
               </a>
             </div>
-            <p className="mt-4 text-[13px] text-[#766d67]">Reply within one working day. NDA on request. Nothing on this page is a promise or a quote.</p>
+            <p className="mt-4 text-[13px] text-[#766d67]">Reply within one working day. NDA on request. An invitation, not an offer.</p>
           </section>
         </div>
       </main>
