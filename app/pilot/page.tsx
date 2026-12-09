@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { AwardBadge } from "@/components/award-badge"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { CTA, site } from "@/lib/site"
@@ -35,8 +34,9 @@ const steps = [
   { n: "03", title: "Agree and sign", text: "Both sides sign a non-binding letter of intent for a paid pilot. The clinic is paid only when the result is checked." },
 ]
 
-// The two awards are the emblems; every other programme is a row, the Student Project House last.
-const programmes = backers.filter((b) => b.relationship !== "Award")
+// Only the three big ones: the two awards and the BRIDGE grant.
+const funders = ["Venture Kick", "Innovation Booster", "BRIDGE"]
+const backing = funders.map((n) => backers.find((b) => (b.shortName ?? b.name) === n)).filter((b) => b !== undefined)
 
 // One calm column, built to be shared as a link in an outreach email: the invitation
 // to the 2027 pilot study, the film, the three steps it shows, who stands behind the
@@ -101,20 +101,15 @@ export default function PilotPage() {
               Who stands behind the work.
             </h2>
             <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-[#766d67]">
-              Sanafin grew out of a doctorate at ETH Zurich on paying for prevention. The work is funded and supported by Swiss
+              Sanafin grew out of a doctorate at ETH Zurich on paying for prevention. The work is funded by three Swiss
               innovation programmes. None of them holds a share in the company.
             </p>
 
-            <div className="mt-8 flex items-center gap-5">
-              <AwardBadge award="ventureKick" zoom={0.8} />
-              <AwardBadge award="innovationBooster" zoom={0.8} />
-            </div>
-
             <ul className="mt-8 border-t border-[#ece7e2]">
-              {programmes.map((b) => (
-                <li key={b.name} className="grid items-center gap-3 border-b border-[#ece7e2] py-4 sm:grid-cols-[10rem_1fr] sm:gap-8">
-                  <div className="flex h-12 items-center">
-                    <Image src={b.logo} alt={b.name} className={`${b.logoClass ?? "h-8"} w-auto max-w-[9.5rem] object-contain`} style={{ width: "auto" }} />
+              {backing.map((b) => (
+                <li key={b.name} className="grid items-center gap-3 border-b border-[#ece7e2] py-6 sm:grid-cols-[12rem_1fr] sm:gap-8">
+                  <div className="flex h-14 items-center">
+                    <Image src={b.logo} alt={b.name} className={`${b.logoClass ?? "h-8"} w-auto max-w-[11rem] object-contain`} style={{ width: "auto" }} />
                   </div>
                   <div>
                     <p className="text-[15px] text-[#1f1a17]">
