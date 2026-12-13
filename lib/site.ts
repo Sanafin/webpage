@@ -4,10 +4,10 @@
 export const site = {
   name: "Sanafin",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sanafin.tech",
-  tagline: "Pay for health, not visits.",
-  title: "Sanafin | Pay for health, not visits",
+  tagline: "Pay for care. Pay more when it works.",
+  title: "Sanafin | Pay for care. Pay more when it works",
   description:
-    "Sanafin helps health insurers pay for health, not visits. The insurer sets a budget aside. A clinic gets paid when patients get healthier, and an independent check confirms it. Started with metabolic health in Switzerland. Now looking for Swiss health insurers for a funded 2027 pilot. Funds sit with a licensed custody partner, never with Sanafin.",
+    "Sanafin helps health insurers share risk with clinics: the clinic is paid for the care and earns a bonus when patients get healthier, confirmed by an independent check. Started with metabolic health in Switzerland. Now looking for Swiss health insurers for a funded 2027 pilot. Funds sit with a licensed custody partner, never with Sanafin.",
   // The one-sentence positioning every section is built on.
   positioning:
     "Sanafin lets any payer, anywhere, buy verified health outcomes: the payer commits a capped budget, a provider delivers the care, an independent evaluation verifies the outcome, and payment is released only when it is met. Funds sit with a licensed custody partner, never with Sanafin.",

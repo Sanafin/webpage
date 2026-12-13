@@ -27,14 +27,14 @@ export function Hero() {
       <div className="relative max-w-7xl mx-auto px-6">
         <HeroCopy className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <h1 className="font-display text-[2.6rem] leading-[1.04] sm:text-[3.6rem] lg:text-[4.3rem] text-[#1f1a17] mb-6">
-            Pay for health,{" "}
+            Pay for care.{" "}
             <br className="hidden sm:block" />
-            not visits.
+            Pay more when it works.
           </h1>
 
           <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[#6f6660] mb-8">
-            Built for health insurers. You set the money aside. A clinic is paid only when an independent check
-            confirms that patients got healthier.
+            Built for health insurers. The clinic is paid for the care, and earns a bonus when patients get
+            healthier. An independent check confirms it. You share the risk, not the bill.
           </p>
 
           <div className="flex flex-col items-center">

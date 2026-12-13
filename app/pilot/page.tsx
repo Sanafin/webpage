@@ -7,7 +7,7 @@ import { CTA, site } from "@/lib/site"
 import { backers } from "@/lib/traction"
 
 const description =
-  "Join our 2027 pilot. We are looking for Swiss health insurers to test paying for health, not visits: a clinic gets paid when patients get healthier, and an independent check confirms it. Funded. 55-second film inside."
+  "Join our 2027 pilot. We are looking for Swiss health insurers to share risk with clinics: the clinic is paid for the care and earns a bonus when patients get healthier, confirmed by an independent check. Funded. 55-second film inside."
 
 export const metadata: Metadata = {
   title: "Join our 2027 pilot. We are looking for health insurers",
@@ -56,10 +56,10 @@ export default function PilotPage() {
           <section aria-labelledby="pilot-title">
             <p className="text-[13px] text-[#766d67]">We are looking for Swiss health insurers</p>
             <h1 id="pilot-title" className="mt-3 font-display text-4xl sm:text-5xl leading-[1.08] text-[#1f1a17]">
-              Join our 2027 pilot. <span className="text-[rgba(31,26,23,.45)]">Pay for health, not visits.</span>
+              Join our 2027 pilot. <span className="text-[rgba(31,26,23,.45)]">Pay for care. Pay more when it works.</span>
             </h1>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-[#766d67]">
-              A clinic gets paid when patients get healthier. An independent check confirms it. That is it.
+              The clinic is paid for the care. It earns a bonus when patients get healthier. An independent check confirms it. That is it.
             </p>
             <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-[#766d67]">
               The pilot is funded. We are now looking for health insurers to run it with. You bring the patients that
