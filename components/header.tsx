@@ -11,7 +11,7 @@ import { AwardBar } from "@/components/award-badge"
 const navLinks = [
   { href: "/#how", label: "How it works" },
   { href: "/demo", label: "See it work" },
-  { href: "/#anywhere", label: "Anywhere" },
+  { href: "/pilot", label: "2027 pilot" },
   { href: "/#traction", label: "Evidence" },
   { href: "/#team", label: "Team" },
   { href: "/#faq", label: "FAQ" },

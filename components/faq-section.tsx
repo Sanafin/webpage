@@ -10,9 +10,14 @@ import { motion } from "framer-motion"
 
 const groups = [
   {
-    id: "payers",
-    label: "Payers",
+    id: "insurers",
+    label: "Insurers",
     faqs: [
+      {
+        q: "What is the 2027 pilot?",
+        a: "One insurer, one patient group, one clinic. The clinic is paid when the result is confirmed. Three Swiss programmes fund the work, so the pilot costs you time, not money. You bring the patients that matter to you. We build it around them.",
+        link: { href: "/pilot", label: "Read the invitation" },
+      },
       {
         q: "How do I trust the measurement?",
         a: "The check is independent of both the payer and the provider. It scores the result against the Swiss WZW standard for cost-effectiveness, and the method is published. Every verdict comes with an audit record. Either side can re-run it on their own computer.",
@@ -79,7 +84,7 @@ const groups = [
 ] as const
 
 export function FAQSection() {
-  const [active, setActive] = useState<(typeof groups)[number]["id"]>("payers")
+  const [active, setActive] = useState<(typeof groups)[number]["id"]>("insurers")
   const group = groups.find((g) => g.id === active) ?? groups[0]
 
   return (
@@ -88,7 +93,7 @@ export function FAQSection() {
         <div>
           <p className="text-[13px] text-[#6f6660] mb-4">FAQ</p>
           <h2 id="faq-title" className="font-display text-4xl sm:text-5xl leading-[1.05] text-[#1f1a17] mb-6">
-            The questions each side asks first.
+            The questions insurers ask first.
           </h2>
           <p className="text-[15px] text-[#6f6660] leading-relaxed max-w-sm mb-8">
             Anything else?{" "}

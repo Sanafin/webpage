@@ -23,7 +23,7 @@ export function Recognition() {
             </h2>
           </div>
           <p className="max-w-md text-base sm:text-lg leading-relaxed text-[#6f6660] lg:pb-2">
-            Swiss reimbursement is among Europe&apos;s strictest, so we started here.
+            Swiss reimbursement is among Europe&apos;s strictest, so we started here. Clinics are signed and the pilot is funded. What is missing is the insurer.
           </p>
         </Reveal>
 

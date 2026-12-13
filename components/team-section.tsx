@@ -1,4 +1,4 @@
-import Image from "next/image"
+import Image, { type StaticImageData } from "next/image"
 import Link from "next/link"
 import { Linkedin } from "lucide-react"
 import { publications } from "@/lib/research"
@@ -6,17 +6,20 @@ import { Words, Zoom } from "@/components/fx"
 import { Reveal } from "@/components/reveal"
 
 import wasuProfile from "@/components/ui/profiles/wasu_profile.webp"
-import anejProfile from "@/components/ui/profiles/anej_profile.webp"
+import euodiaProfile from "@/components/ui/profiles/euodia_profile.webp"
+import sonyaProfile from "@/components/ui/profiles/sonya_profile.webp"
 import djataProfile from "@/components/ui/profiles/djata_profile.webp"
 import ajinthaProfile from "@/components/ui/profiles/ajintha_profile.webp"
 import niklausProfile from "@/components/ui/profiles/niklaus_profile.webp"
 
-// Why this team: one line of founder-market fit, three people with one checkable
+// Why this team: one line of founder-market fit, four people with one checkable
 // credential each, advisors as equal rows, and the research the
 // product is built on. Institutions are affiliations, not endorsements. Portraits
 // ease out of a slight zoom as the row appears; advisors follow one by one.
 
-const team = [
+type Person = { name: string; title: string; credential: string; photo: StaticImageData; linkedin?: string }
+
+const team: Person[] = [
   {
     name: "Dr. Wasu Mekniran",
     title: "CEO",
@@ -25,18 +28,23 @@ const team = [
     linkedin: "https://www.linkedin.com/in/wasumekniran/",
   },
   {
-    name: "Anej Rozman",
-    title: "Quantitative Scientist",
-    credential: "MSc Quant Finance · **UZH / ETH**",
-    photo: anejProfile,
-    linkedin: "https://www.linkedin.com/in/anej-rozman/",
-  },
-  {
     name: "Djata Sigam",
     title: "Software Engineer",
     credential: "MSc Maths · **Imperial**, **ETH** · 8 yrs fintech",
     photo: djataProfile,
     linkedin: "https://www.linkedin.com/in/djata-s-478631134/",
+  },
+  {
+    name: "Sonya Grégoir",
+    title: "Pilot Partners",
+    credential: "Business degree · **HSG** · led the business side of a deep-tech health project",
+    photo: sonyaProfile,
+  },
+  {
+    name: "Euodia Guthrie, LL.M.",
+    title: "Regulation & Security",
+    credential: "Lawyer in decentralised finance · leads regulatory work and security threat modelling",
+    photo: euodiaProfile,
   },
 ]
 
@@ -82,7 +90,7 @@ function Rich({ text }: { text: string }) {
 // Where the team and advisors trained and worked: set as quiet monotone wordmarks
 // (small caps, letter-spaced, one grey), never the institutions' own logos, so
 // nothing reads as an endorsement.
-const institutions = ["ETH Zurich", "HSG", "UZH", "Imperial College London", "HOCH", "Julius Bär", "Swiss National Bank"]
+const institutions = ["ETH Zurich", "HSG", "Imperial College London", "HOCH", "Julius Bär", "Swiss National Bank"]
 
 export function TeamSection() {
   return (
@@ -92,7 +100,7 @@ export function TeamSection() {
           <div>
             <p className="text-[13px] text-[#6f6660] mb-4">Why this team</p>
             <h2 id="team-title" className="font-display text-4xl sm:text-5xl leading-[1.04] text-[#1f1a17]">
-              <Words text="We researched why payers don't pay for outcomes. Then we built Sanafin." />
+              <Words text="We researched why insurers don't pay for results. Then we built Sanafin." />
             </h2>
           </div>
           <p className="max-w-md text-[15px] sm:text-base leading-relaxed text-[#6f6660] lg:pb-2">
@@ -106,7 +114,7 @@ export function TeamSection() {
         </div>
 
         {/* Core team */}
-        <ul className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+        <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {team.map((person, i) => (
             <Reveal as="li" key={person.name} delay={i * 0.1} className="flex flex-col">
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#ebe4db]">
@@ -115,19 +123,21 @@ export function TeamSection() {
                     src={person.photo}
                     alt=""
                     fill
-                    sizes="(max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover object-top"
                   />
                 </Zoom>
-                <a
-                  href={person.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="absolute right-3 bottom-3 flex h-11 w-11 items-center justify-center rounded-lg bg-[#1f1a17]/85 text-white backdrop-blur transition-colors hover:bg-[#0a66c2]"
-                  aria-label={`${person.name} on LinkedIn`}
-                >
-                  <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+                {person.linkedin && (
+                  <a
+                    href={person.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="absolute right-3 bottom-3 flex h-11 w-11 items-center justify-center rounded-lg bg-[#1f1a17]/85 text-white backdrop-blur transition-colors hover:bg-[#0a66c2]"
+                    aria-label={`${person.name} on LinkedIn`}
+                  >
+                    <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
               </div>
               <div className="flex flex-1 flex-col pt-4">
                 <h3 className="font-display text-lg sm:text-xl text-[#1f1a17] leading-tight">{person.name}</h3>

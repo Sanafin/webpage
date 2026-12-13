@@ -46,13 +46,13 @@ function Ctas() {
         )}
       </div>
       <Link
-        href="#how"
+        href="#film"
         data-cta="watch_film"
         data-location="hero"
         className="mt-4 inline-flex items-center gap-2 text-[14px] text-[#6f6660] underline decoration-[#d9d1ca] underline-offset-4 hover:text-[#1f1a17]"
       >
         <Play className="h-3 w-3 fill-current" aria-hidden="true" />
-        See how it works · 32 s
+        Watch the film · 55 s
       </Link>
     </>
   )

@@ -4,7 +4,6 @@ import { useRef } from "react"
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion"
 import { Words } from "@/components/fx"
 import Link from "next/link"
-import { Walkthrough } from "@/components/demo/walkthrough"
 
 // Four steps, one picture each (Wise / Blue Apron pattern). Each glyph is drawn in
 // the brand's ink with one accent, on a 120 × 80 canvas, so the row reads as one set.
@@ -117,13 +116,27 @@ export function HowItWorks() {
           ))}
         </ol>
 
-        <Walkthrough compact />
-        <p className="mt-4 text-center text-[13px] text-[#6f6660]">
-          Figures from one verification run on a synthetic cohort.{" "}
-          <Link href="/demo" className="text-link">
-            See the full walkthrough
-          </Link>
-        </p>
+        {/* The 55-second film: an insurer describes the care, prices the result and signs a pilot in
+            Outcome Studio. The same film that /pilot carries, so outreach and the landing page agree. */}
+        <figure id="film" className="mx-auto max-w-4xl scroll-mt-28">
+          <div className="overflow-hidden rounded-[18px] border border-[#e6dfd8] bg-[#1f1a17] shadow-[0_40px_100px_-40px_rgba(47,36,31,0.35)]">
+            <video
+              className="block aspect-video w-full"
+              src="/media/insurer-demo.mp4"
+              poster="/media/insurer-demo-poster.jpg"
+              controls
+              playsInline
+              preload="metadata"
+              aria-label="Sanafin insurer demo: describing a care programme, pricing the outcome, and signing a pilot in Outcome Studio"
+            />
+          </div>
+          <figcaption className="mt-4 text-center text-[13px] text-[#6f6660]">
+            55 seconds: how an insurer sets up a pilot in Outcome Studio. Example data, not an offer.{" "}
+            <Link href="/demo" className="text-link">
+              See the full walkthrough
+            </Link>
+          </figcaption>
+        </figure>
       </div>
     </section>
   )
