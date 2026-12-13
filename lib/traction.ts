@@ -6,7 +6,7 @@ import innosuisseCoachingLogo from "@/components/ui/logo/innosuisse-initial-coac
 import talentkickLogo from "@/components/ui/logo/talentkick.png"
 import sicLogo from "@/components/ui/logo/SIC-logo.png"
 import sftaLogo from "@/components/ui/logo/sfta_logo.png"
-import shsLogo from "@/components/ui/logo/shs_logo.svg"
+import sipOstLogo from "@/components/ui/logo/sip-ost.png"
 import sphLogo from "@/components/ui/logo/student-project-house.png"
 import bridgeLogo from "@/components/ui/logo/bridge.png"
 
@@ -104,13 +104,14 @@ export const backers: Backer[] = [
     inHero: true,
   },
   {
-    name: "Swiss Healthcare Startups",
-    shortName: "SHS",
-    logo: shsLogo,
-    relationship: "Membership",
-    description: "Member of the Swiss Healthcare Startups community.",
-    sourceUrl: "https://www.swisshealthcarestartups.com/",
+    name: "Switzerland Innovation Park Ost",
+    shortName: "SIP Ost",
+    logo: sipOstLogo,
+    relationship: "Programme",
+    description: "Startfeld start-up support at Switzerland Innovation Park Ost, St.Gallen.",
+    sourceUrl: "https://www.switzerland-innovation.com/ost",
     inHero: true,
+    logoClass: "h-11",
   },
   // Keep last: the funders come first, this is the small print of the row.
   {

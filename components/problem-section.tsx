@@ -45,7 +45,7 @@ export function ProblemSection() {
             <Words text="Money can't tell valuable care from merely billable care." />
           </h2>
           <p className="mt-5 max-w-xl text-base sm:text-lg text-[#6f6660]">
-            Whether patients get healthier doesn&apos;t change the bill. Everyone pays for that.
+            Whether patients get healthier doesn&apos;t change the bill. As an insurer, you pay either way.
           </p>
         </Reveal>
 

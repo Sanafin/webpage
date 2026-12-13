@@ -27,23 +27,24 @@ export function Hero() {
       <div className="relative max-w-7xl mx-auto px-6">
         <HeroCopy className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <h1 className="font-display text-[2.6rem] leading-[1.04] sm:text-[3.6rem] lg:text-[4.3rem] text-[#1f1a17] mb-6">
-            Pay for verified care,{" "}
-            <br className="hidden sm:block" />
-            from anywhere.
+            Pay for health outcomes.
           </h1>
 
           <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[#6f6660] mb-8">
-            The payer sets the money aside up front. It is paid out only when an independent check confirms the care
-            worked.
+            Built for health insurers. You and the clinic agree what a result is and how it is paid. An
+            independent check confirms the result. Then the money moves.
           </p>
 
           <div className="flex flex-col items-center">
             <HeroCtas />
           </div>
 
-          <p data-proof-row className="mt-6 text-[13px] text-[#6f6660]">
-            Started with metabolic health in Switzerland ·{" "}
-            <Link href="#traction" className="underline decoration-[#d9d1ca] underline-offset-4 hover:text-[#1f1a17]">
+          <p data-proof-row className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[13px] text-[#6f6660]">
+            <Link href="/pilot" className="whitespace-nowrap underline decoration-[#d9d1ca] underline-offset-4 hover:text-[#1f1a17]">
+              Looking for Swiss health insurers for our 2027 pilot
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link href="#traction" className="whitespace-nowrap underline decoration-[#d9d1ca] underline-offset-4 hover:text-[#1f1a17]">
               {lois.length} signed letters of intent
             </Link>
           </p>

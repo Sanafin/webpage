@@ -4,13 +4,13 @@
 export const site = {
   name: "Sanafin",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sanafin.tech",
-  tagline: "Pay for verified care, from anywhere.",
-  title: "Sanafin | Pay for verified care, from anywhere",
+  tagline: "Pay for health outcomes.",
+  title: "Sanafin | Pay for health outcomes",
   description:
-    "Sanafin lets any payer, anywhere, buy verified health outcomes. Insurers, employers and governments commit a capped budget to a care pathway; an independent cost-effectiveness evaluation checks the result against the threshold both sides agreed; payment is released only on a pass. Started with metabolic health in Switzerland. Funds sit with a licensed custody partner, never with Sanafin.",
+    "Sanafin helps health insurers pay for health outcomes: the insurer and the clinic agree what a result is and how it is paid, an independent check confirms the result, and then the money moves. Started with metabolic health in Switzerland. Now looking for Swiss health insurers for a funded 2027 pilot. Funds sit with a licensed custody partner, never with Sanafin.",
   // The one-sentence positioning every section is built on.
   positioning:
-    "Sanafin lets any payer, anywhere, buy verified health outcomes: the payer commits a capped budget, a provider delivers the care, an independent evaluation verifies the outcome, and payment is released only when it is met. Funds sit with a licensed custody partner, never with Sanafin.",
+    "Sanafin lets health insurers pay for health outcomes: the insurer and the clinic agree what a result is and how it is paid, the clinic delivers the care, an independent check confirms the result, and then the money moves. Funds sit with a licensed custody partner, never with Sanafin.",
   doodleUrl: "https://doodle.com/bp/wasumekniran/discover-sanafin",
   linkedin: "https://linkedin.com/company/sanafin",
   ceo: { name: "Dr. Wasu Mekniran", firstName: "Wasu", title: "CEO" },

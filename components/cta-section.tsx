@@ -17,14 +17,14 @@ export function CTASection() {
 
           <div className="relative px-5 py-8 sm:px-8 md:px-12 md:py-16">
             <h2 id="closing-title" className="font-display text-3xl sm:text-4xl md:text-[2.75rem] leading-[1.1] text-[#1f1a17] mb-3 max-w-2xl">
-              Paying for what helps patients, <span className="text-[#1f1a17]/55">not for what gets billed.</span>
+              Paying for what helps patients, <span className="text-[#1f1a17]/55">with proof.</span>
             </h2>
             <p className="mb-8 max-w-md text-base text-[#675e58]">Switzerland first. Then every health system.</p>
 
             <div className="grid gap-4 md:grid-cols-2 md:max-w-3xl">
               <Reveal className="flex flex-col rounded-3xl bg-white/90 p-6 backdrop-blur" delay={0.1}>
-                <p className="text-[13px] text-[#6f6660] mb-2">Payers and care providers</p>
-                <p className="flex-1 text-[17px] leading-snug text-[#1f1a17] mb-5">Scope a pilot in a 25-minute call: one payer, one patient group, one treatment.</p>
+                <p className="text-[13px] text-[#6f6660] mb-2">Health insurers</p>
+                <p className="flex-1 text-[17px] leading-snug text-[#1f1a17] mb-5">Join the 2027 pilot. In 25 minutes, tell us which patients matter to you. We bring the clinic, the numbers and the check.</p>
                 <Link
                   href="/call"
                   data-cta="book_call"

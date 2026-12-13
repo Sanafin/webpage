@@ -27,7 +27,7 @@ export function ActCommit({ t, data, compact = false }: { t: number; data: Walkt
       <div className="grid gap-8 lg:grid-cols-12 lg:items-center [&>*]:min-w-0">
         <div className="lg:col-span-5">
           <p className="text-[13px] text-[#6f6660]">01 · Commit</p>
-          <h3 className="mt-3 font-display text-[1.75rem] sm:text-[2.2rem] leading-[1.06] text-[#1f1a17]">The payer commits first.</h3>
+          <h3 className="mt-3 font-display text-[1.75rem] sm:text-[2.2rem] leading-[1.06] text-[#1f1a17]">The insurer commits first.</h3>
           <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[#6f6660]">The whole budget is set aside before the first patient enrols. The terms cannot change after that.</p>
           <dl className="mt-6 divide-y divide-[#ece7e2] border-y border-[#ece7e2]">
             {few.map(([k, v], i) => (
@@ -73,7 +73,7 @@ export function ActCommit({ t, data, compact = false }: { t: number; data: Walkt
     <div className="grid gap-10 lg:grid-cols-12 lg:items-start [&>*]:min-w-0">
       <div className="lg:col-span-5">
         <p className="text-[13px] text-[#6f6660]">01 · Commit</p>
-        <h2 className="mt-3 font-display text-[1.75rem] sm:text-[2.2rem] leading-[1.06] text-[#1f1a17]">The payer commits first.</h2>
+        <h2 className="mt-3 font-display text-[1.75rem] sm:text-[2.2rem] leading-[1.06] text-[#1f1a17]">The insurer commits first.</h2>
         <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[#6f6660]">
           A health insurer sets aside the whole budget before the first patient enrols. The terms are written once and cannot change after that.
         </p>
