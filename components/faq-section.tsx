@@ -20,7 +20,7 @@ const groups = [
       },
       {
         q: "How do I trust the measurement?",
-        a: "The check is independent of both the payer and the provider. It scores the result against the Swiss WZW standard for cost-effectiveness, and the method is published. Every verdict comes with an audit record. Either side can re-run it on their own computer.",
+        a: "The check is independent of both the insurer and the clinic. It scores the result against the Swiss WZW standard for cost-effectiveness, and the method is published. Every verdict comes with an audit record. Either side can re-run it on their own computer.",
       },
       {
         q: "Who holds the money, and in what currency?",
@@ -46,7 +46,7 @@ const groups = [
       },
       {
         q: "What happens when data is missing or a patient drops out?",
-        a: "Rules for dropouts and stale data are part of the contract. Gaps show up early. A milestone that cannot be verified is held or returned to the payer, never paid on trust.",
+        a: "Rules for dropouts and stale data are part of the contract. Gaps show up early. A milestone that cannot be verified is held or returned to the insurer, never paid on trust.",
       },
       {
         q: "How fast can a pilot start?",

@@ -57,10 +57,10 @@ function Glyph({ step }: { step: 0 | 1 | 2 | 3 }) {
 }
 
 const steps = [
-  { title: "Payer commits", body: "A fixed budget, held by a licensed custodian." },
-  { title: "Care is delivered", body: "Any provider, any treatment. Results are measured as usual." },
+  { title: "Insurer commits", body: "A fixed budget, held by a licensed custodian." },
+  { title: "Care is delivered", body: "Any clinic, any treatment. Results are measured as usual." },
   { title: "Outcome verified", body: "An independent check compares the result to a target agreed up front." },
-  { title: "Payment released", body: "Pass: the provider is paid. Miss: the money goes back to the payer." },
+  { title: "Payment released", body: "Pass: the clinic is paid as agreed. Miss: the money goes back to the insurer." },
 ] as const
 
 // One step on the rail (Runway / Linear pattern): picture, a hairline that draws itself as
@@ -106,7 +106,7 @@ export function HowItWorks() {
         >
           <p className="text-[13px] text-[#6f6660] mb-4">How it works</p>
           <h2 id="how-title" className="font-display text-4xl sm:text-5xl leading-[1.04] text-[#1f1a17]">
-            <Words text="No result, no payment." />
+            <Words text="Agree the result. Check it. Pay." />
           </h2>
         </motion.div>
 

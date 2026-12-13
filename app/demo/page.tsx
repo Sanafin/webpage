@@ -7,7 +7,7 @@ import { Header } from '@/components/header'
 export const metadata: Metadata = {
   title: 'See it work',
   description:
-    'One outcome contract from commitment to settlement: a payer commits CHF 180,000 for 100 patients, six months of evidence arrive, an independent evaluation scores the cohort, and payment is released or returned. Real verification run, synthetic cohort.',
+    'One outcome contract from commitment to settlement: an insurer commits CHF 180,000 for 100 patients, six months of evidence arrive, an independent evaluation scores the cohort, and payment is released or returned. Real verification run, synthetic cohort.',
   alternates: { canonical: '/demo' },
 }
 
@@ -24,7 +24,7 @@ export default function DemoPage() {
             One contract, start to finish.
           </h1>
           <p className="mt-5 max-w-xl text-base sm:text-[17px] leading-relaxed text-[#6f6660]">
-            A payer commits CHF 180,000 for 100 patients. Six months of care, one independent evaluation, one payment.
+            An insurer commits CHF 180,000 for 100 patients. Six months of care, one independent evaluation, one payment.
             Every number below comes from a real verification run on a synthetic cohort; no patient is real and no
             customer is shown.
           </p>

@@ -17,7 +17,7 @@ export function CTASection() {
 
           <div className="relative px-5 py-8 sm:px-8 md:px-12 md:py-16">
             <h2 id="closing-title" className="font-display text-3xl sm:text-4xl md:text-[2.75rem] leading-[1.1] text-[#1f1a17] mb-3 max-w-2xl">
-              Paying for what helps patients, <span className="text-[#1f1a17]/55">not for what gets billed.</span>
+              Paying for what helps patients, <span className="text-[#1f1a17]/55">with proof.</span>
             </h2>
             <p className="mb-8 max-w-md text-base text-[#675e58]">Switzerland first. Then every health system.</p>
 

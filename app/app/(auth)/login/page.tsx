@@ -26,7 +26,7 @@ export default async function LoginPage() {
           <div className="p-7 sm:p-9">
             <Image src="/images/sanafin_logo.png" alt="Sanafin" width={110} height={36} className="h-7 w-auto" style={{ height: "28px", width: "auto" }} priority />
             <h1 className="font-display mt-7 text-[26px] leading-tight text-[#1f1a17]">Outcome Studio</h1>
-            <p className="mt-1 text-[13px] text-[#766d67]">Private preview for payers and care providers</p>
+            <p className="mt-1 text-[13px] text-[#766d67]">Private preview for insurers and care providers</p>
             <LoginForm />
             <p className="mt-5 text-[12px] leading-relaxed text-[#766d67]">The passcode is shared by Sanafin after a discovery call. Sessions last 12 hours.</p>
           </div>

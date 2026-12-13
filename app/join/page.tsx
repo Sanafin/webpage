@@ -22,10 +22,10 @@ export default function JoinPage() {
         <div className="max-w-2xl mx-auto px-6">
           <section aria-labelledby="join-title">
             <h1 id="join-title" className="font-display text-4xl sm:text-5xl leading-[1.08] text-[#1f1a17]">
-              Work with us. <span className="text-[rgba(31,26,23,.45)]">Help health get paid for results, not bills.</span>
+              Work with us. <span className="text-[rgba(31,26,23,.45)]">Help health get paid for results.</span>
             </h1>
             <p className="mt-6 text-[17px] leading-relaxed text-[#766d67]">
-              Sanafin lets health payers and providers agree on a result and pay only when it is reached. We are a small, early
+              Sanafin lets health insurers and clinics agree on a result and how it is paid. We are a small, early
               team looking for students who want real responsibility.
             </p>
           </section>
