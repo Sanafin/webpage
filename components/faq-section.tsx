@@ -19,8 +19,8 @@ const groups = [
         link: { href: "/pilot", label: "Read the invitation" },
       },
       {
-        q: "Does this only work for care that is already reimbursed?",
-        a: "No. It works for both. For care you already pay for, the contract adds a result the clinic is paid on, so you stop paying full price for care that does not perform. For new treatments or services that are not reimbursed yet, you can try them and pay only when they work, instead of carrying the whole risk.",
+        q: "Does this only work for care that is reimbursed today?",
+        a: "No. For care reimbursed today, the contract adds a result the provider is paid on, so you pay for results in care you already pay for. For care not yet reimbursed, you try something new and pay when it works, instead of carrying the whole risk.",
       },
       {
         q: "How do I trust the measurement?",
