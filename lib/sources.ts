@@ -140,10 +140,10 @@ export const sources: Source[] = [
 // Sources cited on the landing page, in order of first appearance, top to bottom.
 // Citing a source that is missing here fails the build, so add it in reading order.
 export const cited = [
-  "direct-trial", // Why we exist
   "okp-medicines", // Problem
   "glp1-discontinuation",
   "okp-premiums",
+  "direct-trial", // Why we exist
   "sgb5-134", // Any care, anywhere
   "kvg-52b",
   "cms-access",
