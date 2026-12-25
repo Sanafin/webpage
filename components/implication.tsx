@@ -11,7 +11,7 @@ const costs = [
   },
   {
     who: "Clinics, digital health, medtech, pharma",
-    text: "Better care earns nothing more. A new product that works waits years for reimbursement.",
+    text: "Better care earns nothing more. New products wait years for reimbursement.",
   },
   {
     who: "Patients",
