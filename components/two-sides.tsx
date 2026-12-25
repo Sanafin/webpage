@@ -16,8 +16,7 @@ export function TwoSides() {
             <Words text="One contract. Both sides win." />
           </h2>
           <p className="mt-5 text-base sm:text-lg text-[#6f6660]">
-            Every contract has a buyer and a seller. Our risk-sharing algorithms, built on our research, set terms
-            both can win with. We work with both sides until the incentives are realistic.
+            A buyer, a seller, one contract. Our risk-sharing algorithms set terms both sides can win with.
           </p>
         </Reveal>
 
