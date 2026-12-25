@@ -25,48 +25,31 @@ export type Backer = {
   logoClass?: string
 }
 
-// The four modes of the platform: two sides, each for care that is reimbursed today and
-// care that is not yet. The timeline groups partners by mode so all four are visible.
-export type ModeId = "pay-reimbursed" | "pay-new" | "deliver-reimbursed" | "deliver-new"
+// Two pathway types, each with a buyer and a seller side: care that is reimbursed today
+// and care that is not yet. The timeline groups partners by pathway type so both sides
+// are visible within each.
+export type PathwayType = "reimbursed" | "new"
 
-export type Mode = {
-  id: ModeId
-  side: "buyer" | "seller"
-  // Plain words for the side and the pathway type, shown as the group heading
-  who: string
-  pathway: "Care reimbursed today" | "Care not yet reimbursed"
-  // What this side comes for, one line
-  goal: string
+export type Pair = {
+  id: PathwayType
+  label: string
+  // What each side comes for, one short line each
+  buyerGoal: string
+  sellerGoal: string
 }
 
-export const modes: Mode[] = [
+export const pairs: Pair[] = [
   {
-    id: "pay-reimbursed",
-    side: "buyer",
-    who: "Pays for care",
-    pathway: "Care reimbursed today",
-    goal: "Pay for results in care you already pay for.",
+    id: "reimbursed",
+    label: "Care reimbursed today",
+    buyerGoal: "Pay for results in care you already pay for.",
+    sellerGoal: "Get rewarded for the outcomes you deliver.",
   },
   {
-    id: "pay-new",
-    side: "buyer",
-    who: "Pays for care",
-    pathway: "Care not yet reimbursed",
-    goal: "Try something new without carrying the risk.",
-  },
-  {
-    id: "deliver-reimbursed",
-    side: "seller",
-    who: "Delivers care",
-    pathway: "Care reimbursed today",
-    goal: "Get rewarded for the outcomes you deliver.",
-  },
-  {
-    id: "deliver-new",
-    side: "seller",
-    who: "Delivers care",
-    pathway: "Care not yet reimbursed",
-    goal: "Reach the market with a new product, paid when it works.",
+    id: "new",
+    label: "Care not yet reimbursed",
+    buyerGoal: "Try something new without carrying the risk.",
+    sellerGoal: "Reach the market with a new product, paid when it works.",
   },
 ]
 
@@ -78,8 +61,8 @@ export type Loi = {
   kind: "insurer" | "hospital" | "digital-health" | "university" | "provider"
   // Which side of the contract this partner sits on
   side: "buyer" | "seller"
-  // Which of the four modes the partnership is in: side x whether the care is reimbursed today
-  mode: ModeId
+  // Whether the care in this partnership is reimbursed today or not yet
+  pathwayType: PathwayType
   // False for partners on board without a signed letter; they stay out of the LOI count
   loi?: boolean
   country: string
@@ -185,7 +168,7 @@ export const lois: Loi[] = [
     partnerType: "Swiss, German and Austrian health insurers",
     named: false,
     kind: "insurer",
-    mode: "pay-new",
+    pathwayType: "new",
     side: "buyer",
     loi: false,
     country: "Switzerland, Germany and Austria",
@@ -198,7 +181,7 @@ export const lois: Loi[] = [
     name: "HOCH Ostschweiz",
     named: false,
     kind: "hospital",
-    mode: "deliver-reimbursed",
+    pathwayType: "reimbursed",
     side: "seller",
     country: "Switzerland",
     focus: "Diabetes care",
@@ -211,7 +194,7 @@ export const lois: Loi[] = [
     name: "Elysia Solutions GmbH",
     named: false,
     kind: "digital-health",
-    mode: "deliver-new",
+    pathwayType: "new",
     side: "seller",
     country: "Switzerland",
     focus: "Pilot partner",
@@ -222,7 +205,7 @@ export const lois: Loi[] = [
     partnerType: "University longevity medicine centre",
     named: false,
     kind: "university",
-    mode: "deliver-new",
+    pathwayType: "new",
     side: "seller",
     country: "Switzerland",
     focus: "Validation",
@@ -233,7 +216,7 @@ export const lois: Loi[] = [
     partnerType: "Preventive health provider",
     named: false,
     kind: "provider",
-    mode: "deliver-new",
+    pathwayType: "new",
     side: "seller",
     country: "Switzerland",
     focus: "Validation",

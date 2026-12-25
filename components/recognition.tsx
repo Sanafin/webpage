@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { Grow, Words } from "@/components/fx";
 import { publications } from "@/lib/research";
-import { lois, loiLabel, modes, pathway } from "@/lib/traction";
+import { lois, loiLabel, pairs, pathway, sideLabel } from "@/lib/traction";
 
 // The three metabolic-health papers the template is built on, newest first.
 const metabolicResearch = publications.filter((p) => /diabet/i.test(p.title));
@@ -10,10 +10,9 @@ const metabolicResearch = publications.filter((p) => /diabet/i.test(p.title));
 // Design partners on one shared pathway, letter of intent → proof of concept →
 // implementation → scale. Each row is a track showing how far that partnership has
 // come, and each track draws itself in stage by stage on first view. The rows are grouped
-// by the platform's four modes (pays for care / delivers care, each for care reimbursed
-// today and care not yet reimbursed), so the two sides and both pathway types are visible
-// at a glance. A mode with no partner yet is shown as open, not hidden. Names stay
-// anonymised under NDA.
+// in two pairs, care reimbursed today and care not yet reimbursed, each with its buyer and
+// seller side, so both sides of every contract are visible. A side with no partner yet is
+// shown as open, not hidden. Names stay anonymised under NDA.
 export function Recognition() {
   const n = pathway.length;
   return (
@@ -58,51 +57,30 @@ export function Recognition() {
           </ol>
         </div>
 
-        {modes.map((mode, modeIndex) => {
-          const rows = lois.filter((l) => l.mode === mode.id);
+        {pairs.map((pair, pairIndex) => {
+          const rows = lois.filter((l) => l.pathwayType === pair.id)
+          const hasBuyer = rows.some((l) => l.side === "buyer")
+          const hasSeller = rows.some((l) => l.side === "seller")
           return (
-            <div
-              key={mode.id}
-              className="border-b border-[#ece7e2] last:border-b-0"
-            >
-              {/* Mode heading: side strong, pathway type muted, the goal in one line */}
+            <div key={pair.id} className="border-b border-[#ece7e2] last:border-b-0">
+              {/* Pair heading: the pathway type, then what each side comes for */}
               <Reveal className="grid gap-1 pt-7 pb-2 md:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)] md:items-baseline md:gap-10">
                 <p className="text-[13px]">
-                  <span className="font-mono text-[12px] text-[#6f6660]">
-                    0{modeIndex + 1}{" "}
-                  </span>
-                  <span className="font-medium text-[#1f1a17]">{mode.who}</span>
-                  <span className="text-[#6f6660]"> · {mode.pathway}</span>
+                  <span className="font-mono text-[12px] text-[#6f6660]">0{pairIndex + 1} </span>
+                  <span className="font-medium text-[#1f1a17]">{pair.label}</span>
                 </p>
-                <p className="text-[13px] text-[#6f6660]">{mode.goal}</p>
+                <p className="text-[13px] text-[#6f6660]">
+                  <span className="text-[#1f1a17]">Pays:</span> {pair.buyerGoal}{" "}
+                  <span className="text-[#1f1a17]">Delivers:</span> {pair.sellerGoal}
+                </p>
               </Reveal>
               <ul>
-                {rows.length === 0 && (
-                  <li className="grid gap-4 py-5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)] md:items-center md:gap-10">
-                    <p className="text-lg text-[#6f6660] sm:text-xl">
-                      Open for 2027 pilot partners
-                    </p>
-                    <div
-                      className="relative hidden h-6 items-center md:flex"
-                      aria-hidden="true"
-                    >
-                      <span className="absolute inset-y-1/2 left-0 right-0 h-px -translate-y-1/2 border-t border-dashed border-[#d9d1ca]" />
-                    </div>
-                  </li>
-                )}
                 {rows.map((loi, rowIndex) => (
-                  <Reveal
-                    as="li"
-                    key={loi.partnerType}
-                    delay={rowIndex * 0.1}
-                    className="grid gap-4 py-5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)] md:items-center md:gap-10"
-                  >
+                  <Reveal as="li" key={loi.partnerType} delay={rowIndex * 0.1} className="grid gap-4 py-5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)] md:items-center md:gap-10">
                     <div>
-                      <p className="text-lg sm:text-xl text-[#1f1a17]">
-                        {loiLabel(loi)}
-                      </p>
+                      <p className="text-lg sm:text-xl text-[#1f1a17]">{loiLabel(loi)}</p>
                       <p className="mt-1 text-[13px] text-[#6f6660]">
-                        {loi.focus}
+                        {sideLabel[loi.side]} · {loi.focus}
                         {loi.signed ? ` · signed ${loi.signed}` : ""}
                       </p>
                     </div>
@@ -174,9 +152,20 @@ export function Recognition() {
                     </div>
                   </Reveal>
                 ))}
+                {(!hasBuyer || !hasSeller) && (
+                  <li className="grid gap-4 py-5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)] md:items-center md:gap-10">
+                    <div>
+                      <p className="text-lg text-[#6f6660] sm:text-xl">Open for 2027 pilot partners</p>
+                      <p className="mt-1 text-[13px] text-[#6f6660]">{!hasBuyer ? sideLabel.buyer : sideLabel.seller}</p>
+                    </div>
+                    <div className="relative hidden h-6 items-center md:flex" aria-hidden="true">
+                      <span className="absolute inset-y-1/2 left-0 right-0 h-px -translate-y-1/2 border-t border-dashed border-[#d9d1ca]" />
+                    </div>
+                  </li>
+                )}
               </ul>
             </div>
-          );
+          )
         })}
         <p className="mt-2 text-[12px] text-[#6f6660]">
           Partner names withheld by agreement · letters of intent shared with
