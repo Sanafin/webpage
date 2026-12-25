@@ -34,9 +34,9 @@ const sides: { id: Side; label: string; sub: string; risk: [string, string][]; g
   {
     id: "seller",
     label: "I deliver care",
-    sub: "One insurer, one patient group, one clinic. No fee to join. You bring the result you can deliver.",
+    sub: "One insurer, one patient group, one clinic. No fee in the funded pilot. You bring the result you can deliver.",
     risk: [
-      ["Money", "None. Three Swiss programmes pay for the first pilots."],
+      ["Money", "None in the funded pilot. Commercial pilots carry a small fee for verification and payment."],
       ["Data", "Pseudonymised. Your patients stay with you."],
       ["Commitment", "A letter of intent, not a contract."],
     ],

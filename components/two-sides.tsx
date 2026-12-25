@@ -16,7 +16,7 @@ export function TwoSides() {
             <Words text="One contract. Both sides win." />
           </h2>
           <p className="mt-5 text-base sm:text-lg text-[#6f6660]">
-            A buyer, a seller, one contract. Our risk-sharing algorithms set terms both sides can win with.
+            One of you pays for care, one of you delivers it. Our risk-sharing model sets terms you can both win with.
           </p>
         </Reveal>
 
