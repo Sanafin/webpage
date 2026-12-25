@@ -9,8 +9,8 @@ import { pairs, sideLabel, type PathwayType } from "@/lib/traction"
 // The two-sided contract as one picture, on the page's one dark technical panel. Buyer on the
 // left, seller on the right, the outcome contract between them. A verified outcome travels from
 // the seller to the buyer along the top arc, the payment from the buyer to the seller along the
-// bottom, each as a glowing capsule carrying its figure. Behind it, the brand film: the teal and
-// amber marbles crossing the brass threshold, which is the same metaphor in objects.
+// bottom, each as a capsule carrying its figure. Behind it, a real-looking scene: a nurse and a
+// patient reading results together, under a dark gradient.
 // The two pairs (care reimbursed today, care not yet reimbursed) cycle every few seconds and
 // swap the goal on each side, so a skimmer sees all four modes without clicking.
 
@@ -142,7 +142,7 @@ function Contract({ pair, className = "" }: { pair: (typeof pairs)[number]; clas
 // A capsule that rides along a path: the figure that the flow carries
 function Capsule({ path, begin, color, text, width }: { path: string; begin: string; color: string; text: string; width: number }) {
   return (
-    <g filter="url(#glow)">
+    <g>
       <animateMotion dur="4.2s" repeatCount="indefinite" begin={begin} path={path} />
       <rect x={-width / 2} y="-15" width={width} height="30" rx="15" fill={color} />
       <text x="0" y="5" textAnchor="middle" fontSize="13" fontFamily="var(--font-mono, monospace)" fill="#1f1a17" fontWeight="500">
@@ -168,9 +168,7 @@ export function TwoSidesDiagram() {
     <div className="relative overflow-hidden rounded-[32px] bg-[#1f1a17] text-white" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       {/* A real scene behind the picture: a nurse and a patient reading results together */}
       <img src="/media/two-sides-clinic.webp" alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_30%]" aria-hidden="true" />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(31,26,23,0.72)_0%,rgba(31,26,23,0.62)_45%,rgba(31,26,23,0.9)_100%)]" aria-hidden="true" />
-            <div className="pointer-events-none absolute left-[18%] top-[15%] h-[55%] w-[30%] rounded-full bg-[#14b8a6]/20 blur-[110px]" aria-hidden="true" />
-      <div className="pointer-events-none absolute right-[18%] top-[35%] h-[55%] w-[30%] rounded-full bg-[#f15d22]/25 blur-[110px]" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(31,26,23,0.66)_0%,rgba(31,26,23,0.52)_45%,rgba(31,26,23,0.86)_100%)]" aria-hidden="true" />
 
       <div className="relative px-4 py-8 sm:px-8 sm:py-10 md:px-12">
         {/* Pair switch: both labels always visible, the active one filled */}
@@ -218,10 +216,8 @@ export function TwoSidesDiagram() {
               </filter>
             </defs>
             {/* Soft halo under each arc, then the arc itself drawing in */}
-            <path d={TOP} fill="none" stroke="#14b8a6" strokeOpacity="0.25" strokeWidth="14" filter="url(#glow)" />
-            <path d={BOTTOM} fill="none" stroke="#f15d22" strokeOpacity="0.25" strokeWidth="14" filter="url(#glow)" />
-            <DrawPath d={TOP} fill="none" stroke="url(#arc-teal)" strokeWidth="3" strokeLinecap="round" delay={0.2} />
-            <DrawPath d={BOTTOM} fill="none" stroke="url(#arc-orange)" strokeWidth="3" strokeLinecap="round" delay={0.4} />
+            <DrawPath d={TOP} fill="none" stroke="#5eead4" strokeOpacity="0.9" strokeWidth="2" strokeLinecap="round" delay={0.2} />
+            <DrawPath d={BOTTOM} fill="none" stroke="#ffb08a" strokeOpacity="0.9" strokeWidth="2" strokeLinecap="round" delay={0.4} />
             {!reduce && (
               <>
                 <Capsule path={TOP_REV} begin="0s" color="#5eead4" text="Result ✓" width={96} />

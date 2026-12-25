@@ -35,7 +35,7 @@ export function ClosingMedia() {
             loop
             playsInline
             preload="none"
-            aria-label="A brass balance scale with a teal marble in one pan, on cream linen, in soft daylight"
+            aria-label="A doctor and an older patient walking together along a sunlit clinic corridor"
           />
           <button
             type="button"

@@ -88,7 +88,7 @@ export function AnywhereSection() {
                   <circle key={`${x}-${y}`} cx={x} cy={y} r={0.3} />
                 ))}
               </g>
-              <g fill="none" stroke="#1f1a17" strokeOpacity="0.4" strokeWidth="0.18" strokeDasharray="0.6 0.6">
+              <g fill="none" stroke="#1f1a17" strokeOpacity="0.22" strokeWidth="0.16" strokeDasharray="0.6 0.6">
                 {pins
                   .filter((p) => Math.abs(world.pins[p.key][0] - origin[0]) > 6)
                   .map((p, i) => (
