@@ -41,7 +41,7 @@ export function Hero() {
 
           <p data-proof-row className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[13px] text-[#6f6660]">
             <Link href="/pilot" className="whitespace-nowrap underline decoration-[#d9d1ca] underline-offset-4 hover:text-[#1f1a17]">
-              Looking for Swiss health insurers for our 2027 pilot
+              The 2027 pilot is funded. Looking for Swiss insurers and clinics
             </Link>
             <span aria-hidden="true">·</span>
             <Link href="#traction" className="whitespace-nowrap underline decoration-[#d9d1ca] underline-offset-4 hover:text-[#1f1a17]">

@@ -33,7 +33,7 @@ export function CTASection() {
                 >
                   {CTA.buyer}
                 </Link>
-                <p className="mt-3 text-center text-[12px] text-[#6f6660]">Reply within one working day · NDA on request</p>
+                <p className="mt-3 text-center text-[12px] text-[#6f6660]">Funded pilot, no budget needed to start · Reply within one working day · NDA on request</p>
               </Reveal>
 
               <Reveal className="flex flex-col rounded-3xl bg-white/90 p-6 backdrop-blur" delay={0.22}>
