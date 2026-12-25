@@ -13,7 +13,7 @@ const sides = [
     who: "If you pay for care",
     reasons: [
       {
-        text: "Spend less over the years, because better care means fewer complications.",
+        text: "Spend less over time. Better care, fewer complications.",
         who: "Health insurers, basic and supplementary",
       },
       {
@@ -21,7 +21,7 @@ const sides = [
         who: "Insurers, cantons and other public payers",
       },
       {
-        text: "Try a new treatment without carrying the whole risk if it fails.",
+        text: "Try new treatments without carrying the whole risk.",
         who: "Insurers' innovation teams, employers, pension and accident funds",
       },
     ],
@@ -31,16 +31,16 @@ const sides = [
     who: "If you deliver care",
     reasons: [
       {
-        text: "Get paid for the outcomes you deliver, which fee-for-service does not reward today.",
+        text: "Get paid for outcomes. Fee-for-service does not pay for them today.",
         who: "Clinics, hospitals, physician networks, care programmes",
       },
       {
-        text: "Bring a new product or service to market, paid when it works.",
+        text: "Reach the market with a new product. Paid when it works.",
         who: "Digital health ventures, medtech, pharmaceutical companies",
       },
       {
         text: "Show payers a result they can check, not a brochure.",
-        who: "Anyone on this side",
+        who: "Everyone on this side",
       },
     ],
   },
@@ -70,9 +70,9 @@ export function TwoSides() {
                 <Words text="One contract. Both sides win." />
               </h2>
               <p className="mt-5 max-w-xl text-base sm:text-lg text-[#6f6660]">
-                Sanafin is the contracting platform in between. Our risk-sharing algorithms, built on our research, set
-                terms both sides can win with. Then we sit down with insurers and care providers until the incentives
-                are realistic. For care that insurance already pays for, and for new care it does not pay for yet.
+                Sanafin writes the contract and sits in between. Our risk-sharing algorithms, built on our research,
+                set terms both sides can win with. We work with insurers and providers until the incentives are
+                realistic.
               </p>
             </Reveal>
 

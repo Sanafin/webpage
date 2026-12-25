@@ -8,15 +8,15 @@ import { Words } from "@/components/fx"
 const costs = [
   {
     who: "Insurers and public payers",
-    text: "Pay full price for care that does not work. Premiums keep rising, and the only tool is to pay less for everything.",
+    text: "Pay full price for care that does not work. Premiums keep rising.",
   },
   {
     who: "Clinics, digital health, medtech, pharma",
-    text: "Clinics earn nothing more when patients get healthier. A new product that works can wait years for reimbursement, or never get it.",
+    text: "Better care earns nothing more. A new product that works waits years for reimbursement.",
   },
   {
     who: "Patients",
-    text: "Get the care that is paid for, not the care that works best for them.",
+    text: "Get the care that is paid for, not the care that works.",
   },
 ] as const
 

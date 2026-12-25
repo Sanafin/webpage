@@ -31,9 +31,8 @@ export function Hero() {
           </h1>
 
           <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[#6f6660] mb-8">
-            Sanafin is where those who pay for care and those who deliver it agree a deal: what result counts, who
-            checks it, and what is paid when it is reached. For care that is already reimbursed, and for new care that
-            is not yet.
+            Insurers and care providers agree a result, a check and a price. Sanafin writes the contract and runs the
+            check. For care that is reimbursed today, and for new care that is not yet.
           </p>
 
           <div className="flex flex-col items-center">

@@ -24,7 +24,7 @@ export function CTASection() {
             <div className="grid gap-4 md:grid-cols-2 md:max-w-3xl">
               <Reveal className="flex flex-col rounded-3xl bg-white/90 p-6 backdrop-blur" delay={0.1}>
                 <p className="text-[13px] text-[#6f6660] mb-2">Insurers and care providers</p>
-                <p className="flex-1 text-[17px] leading-snug text-[#1f1a17] mb-5">Insurers: join the 2027 pilot and tell us which patients matter to you. Clinics and health companies: tell us the result you can deliver. 25 minutes.</p>
+                <p className="flex-1 text-[17px] leading-snug text-[#1f1a17] mb-5">Insurers: join the 2027 pilot. Providers: tell us the result you can deliver. 25 minutes, no slides.</p>
                 <Link
                   href="/call"
                   data-cta="book_call"

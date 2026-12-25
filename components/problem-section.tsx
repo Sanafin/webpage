@@ -46,8 +46,8 @@ export function ProblemSection() {
             <Words text="Care is paid for what is done." />
           </h2>
           <p className="mt-5 max-w-xl text-base sm:text-lg text-[#6f6660]">
-            Insurers pay per visit, per pill, per procedure. Clinics earn the same way. New treatments wait years to be
-            reimbursed. Nobody is paid for whether the patient got better.
+            Per visit, per pill, per procedure. Nobody is paid for whether the patient got better. New treatments wait
+            years to be reimbursed.
           </p>
         </Reveal>
 
