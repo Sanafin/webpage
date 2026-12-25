@@ -13,6 +13,21 @@ import { ProgressTrack } from "@/components/app/progress-track"
 import { fmtDate, fmtDateTime, num, pct, signed, th } from "@/components/app/format"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { engineTerms, flowCopy, ruleWords } from "@/lib/app/modes"
+import { readBefore, readTrack, one, type SP } from "@/lib/app/mode-server"
+import { ModeLine } from "@/components/app/flow/mode-line"
+import { BeforeAfter } from "@/components/app/flow/before-after"
+import { TermsPlates } from "@/components/app/terms-plates"
+
+// Plain words first, the engine term in mono underneath.
+function Term({ plain, tech }: { plain: React.ReactNode; tech: string }) {
+  return (
+    <span className="block">
+      <span className="block">{plain}</span>
+      <span className="block font-mono text-[11px] font-normal text-[#766d67]">{tech}</span>
+    </span>
+  )
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params
@@ -23,9 +38,16 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 const tabTrigger =
   "rounded-full px-3.5 py-1.5 text-[13px] text-[#766d67] data-[state=active]:bg-[#1f1a17] data-[state=active]:text-white data-[state=active]:shadow-none"
 
-export default async function ContractPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function ContractPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<SP> }) {
   await requireSession()
   const { id } = await params
+  const sp = await searchParams
+  const track = await readTrack(sp)
+  const before = readBefore(sp)
+  const proposal = one(sp, "proposal") === "1"
+  // Both sides read the same page: the verified result first, then what it paid.
+  const tabOrder = ["verification", "settlement", "patients", "audit"] as const
+  const tabLabels = { verification: "Verification", patients: "Patients", settlement: "Settlement", audit: "Audit log" }
   const c = await fetchContract(id)
   if (!c) notFound()
   const [horizons, patients] = await Promise.all([fetchHorizons(id), fetchPatients(id)])
@@ -34,6 +56,12 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
 
   return (
     <>
+      {track && <ModeLine track={track} className="-mt-3 mb-2" />}
+      {proposal && (
+        <p role="status" className="mb-5 rounded-2xl border border-[#ece7e2] bg-white px-4 py-3 text-[13.5px] text-[#1f1a17]">
+          {flowCopy.proposalBanner}
+        </p>
+      )}
       <p className="mb-4 text-[12.5px] text-[#766d67]">
         <Link href="/app/contracts" className="hover:text-[#1f1a17]">
           Contracts
@@ -55,36 +83,18 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
         <ProgressTrack contract={c} />
       </section>
 
-      {/* Terms: the plate group for this screen */}
-      <section aria-label="Contract terms" className="grid gap-px overflow-hidden rounded-[24px] bg-[#ece7e2] sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          ["Committed", chf(c.committedChf), `${chf(c.perPatientChf)} per patient`],
-          ["Base / outcome-linked", `${Math.round(c.baseShare * 100)} / ${Math.round((1 - c.baseShare) * 100)} %`, "of the per-patient amount"],
-          ["Release cut-off", `${c.cutoff} / 100`, "WZW composite"],
-          ["Payer → provider", c.payer, c.provider],
-        ].map(([k, v, m]) => (
-          <div key={k} className="bg-[#f5f1ed] px-5 py-4">
-            <p className="text-[12px] text-[#766d67]">{k}</p>
-            <p className="mt-1 truncate font-mono text-[15px] tabular-nums text-[#1f1a17]">{v}</p>
-            <p className="mt-0.5 truncate text-[12px] text-[#766d67]">{m}</p>
-          </div>
-        ))}
-      </section>
+      {before && <BeforeAfter before={before} contract={c} />}
 
-      <Tabs defaultValue="verification" className="mt-8">
+      {/* Terms: the plate group for this screen */}
+      <TermsPlates contract={c} cutoffLabel={engineTerms.cutoff} />
+
+      <Tabs defaultValue={tabOrder[0]} className="mt-8">
         <TabsList className="h-auto flex-wrap gap-1 rounded-full bg-transparent p-0">
-          <TabsTrigger value="verification" className={tabTrigger}>
-            Verification
-          </TabsTrigger>
-          <TabsTrigger value="patients" className={tabTrigger}>
-            Patients
-          </TabsTrigger>
-          <TabsTrigger value="settlement" className={tabTrigger}>
-            Settlement
-          </TabsTrigger>
-          <TabsTrigger value="audit" className={tabTrigger}>
-            Audit log
-          </TabsTrigger>
+          {tabOrder.map((t) => (
+            <TabsTrigger key={t} value={t} className={tabTrigger}>
+              {tabLabels[t]}
+            </TabsTrigger>
+          ))}
         </TabsList>
 
         {/* ---------------------------------------------------------------- Verification */}
@@ -92,10 +102,10 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
           {c.scores ? (
             <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr] [&>*]:min-w-0">
               <div className="rounded-[24px] border border-[#ece7e2] bg-white p-5 sm:p-6">
-                <h2 className="mb-5 text-[15px] font-medium">WZW evaluation</h2>
+                <h2 className="mb-5 text-[15px] font-medium"><Term plain={engineTerms.wzw.plain} tech={engineTerms.wzw.tech} /></h2>
                 <Pillars scores={c.scores} cutoff={c.cutoff} />
                 <p className="mt-4 text-[12px] text-[#766d67]">
-                  Economics scored over {c.horizonYears} years. Synthetic cohort; example data.
+                  Value for money judged over {c.horizonYears} years. Synthetic patients; example data.
                 </p>
               </div>
               <div className="space-y-6">
@@ -107,10 +117,10 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
                       return (
                         <li key={r.ruleId} className="flex items-center justify-between gap-4 py-2.5 text-[13px]">
                           <div className="min-w-0">
-                            <p className="text-[#1f1a17]">{r.label}</p>
+                            <p className="text-[#1f1a17]">{ruleWords[r.ruleId] ?? r.label}</p>
                             {rule && (
                               <p className="font-mono text-[11.5px] text-[#766d67]">
-                                {rule.operator} {rule.target} {rule.unit} · weight {rule.weight}
+                                {r.label} {rule.operator} {rule.target} {rule.unit} · weight {rule.weight}
                               </p>
                             )}
                           </div>
@@ -141,14 +151,14 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
               {c.economics && (
                 <div className="rounded-[24px] border border-[#ece7e2] bg-white p-5 sm:p-6 lg:col-span-2">
                   <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 className="text-[15px] font-medium">Health economics</h2>
+                    <h2 className="text-[15px] font-medium"><Term plain={engineTerms.economics.plain} tech={engineTerms.economics.tech} /></h2>
                     <Pill tone={c.economics.verdict === "REIMBURSABLE" ? "teal" : "ink"}>{c.economics.verdict.toLowerCase()}</Pill>
                   </div>
                   <div className="grid gap-6 md:grid-cols-[1fr_1.4fr] [&>*]:min-w-0">
                     <KV
                       rows={[
-                        ["ICER", `${c.economics.icerNote === "dominant" ? "dominant · " : ""}${chf(c.economics.icerChfPerQaly)} / QALY`],
-                        ["QALY gain per patient", num(c.economics.qalyGain, 4)],
+                        [<Term key="icer" plain={engineTerms.icer.plain} tech={engineTerms.icer.tech} />, `${c.economics.icerNote === "dominant" ? "saves money · " : ""}${chf(c.economics.icerChfPerQaly)}`],
+                        [<Term key="qaly" plain={engineTerms.qaly.plain} tech={engineTerms.qaly.tech} />, num(c.economics.qalyGain, 4)],
                         ["Averted cost NPV per patient", chf(c.economics.avertedCostNpvChf)],
                         ["Incremental cost per patient", chf(c.economics.incrementalCostChf)],
                         ["Relative risk reduction", pct(c.economics.relativeRiskReduction * 100, 1)],
@@ -157,7 +167,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
                       ]}
                     />
                     <div>
-                      <p className="mb-2 text-[12.5px] text-[#766d67]">The horizon decides the Wirtschaftlichkeit pillar</p>
+                      <p className="mb-2 text-[12.5px] text-[#766d67]">How far ahead we look decides “is it worth the cost”</p>
                       <Table>
                         <TableHeader>
                           <TableRow className="hover:bg-transparent">
@@ -191,7 +201,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
               <div className="rounded-[24px] border border-[#ece7e2] bg-white p-5 sm:p-6">
                 <h2 className="mb-1 text-[15px] font-medium">Verification pending</h2>
                 <p className="mb-5 text-[13px] text-[#6f6660]">
-                  Episode complete at month {c.monthsElapsed} of 6, measured to {fmtDate(c.asOf)}. The WZW score is computed when the payer and provider release the cohort for evaluation.
+                  Episode complete at month {c.monthsElapsed} of 6, measured to {fmtDate(c.asOf)}. The score is worked out once the insurer and the care provider release the results.
                 </p>
                 <KV
                   rows={[
@@ -210,7 +220,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
                 <ul className="divide-y divide-[#f0ebe6]">
                   {c.rulePerformance.map((r) => (
                     <li key={r.ruleId} className="flex items-center justify-between gap-4 py-2.5 text-[13px]">
-                      <span>{r.label}</span>
+                      <span>{ruleWords[r.ruleId] ?? r.label}</span>
                       <span className="font-mono tabular-nums">
                         {r.passed} <span className="text-[#766d67]">/ {r.passed + r.failed}</span>
                       </span>
@@ -292,21 +302,21 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
                 </div>
                 <ol className="divide-y divide-[#f0ebe6] text-[13px]">
                   <li className="flex justify-between gap-4 py-2.5">
-                    <span className="text-[#6f6660]">Committed by payer, held by custody partner</span>
+                    <span className="text-[#6f6660]">Committed by the insurer, held until results are checked</span>
                     <span className="font-mono tabular-nums">{chf(s.amountChf)}</span>
                   </li>
                   <li className="flex justify-between gap-4 py-2.5">
                     <span className="text-[#6f6660]">
-                      Verified · composite {s.action === "released" ? "≥" : "<"} {c.cutoff}
+                      <Term plain={`Score ${s.action === "released" ? "reached" : "below"} ${c.cutoff} of 100`} tech="WZW composite" />
                     </span>
                     <span className="font-mono tabular-nums">{c.scores?.composite} / 100</span>
                   </li>
                   <li className="flex justify-between gap-4 py-2.5">
-                    <span className={s.action === "released" ? "text-[#0f766e]" : "text-[#6f6660]"}>Released to provider</span>
+                    <span className={s.action === "released" ? "text-[#0f766e]" : "text-[#6f6660]"}>Released to the care provider</span>
                     <span className={`font-mono tabular-nums ${s.action === "released" ? "text-[#0f766e]" : ""}`}>{chf(s.payeeAmountChf)}</span>
                   </li>
                   <li className="flex justify-between gap-4 py-2.5">
-                    <span className="text-[#6f6660]">Returned to payer</span>
+                    <span className="text-[#6f6660]">Returned to the insurer</span>
                     <span className="font-mono tabular-nums">{chf(s.returnedToPayerChf)}</span>
                   </li>
                 </ol>
@@ -350,7 +360,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
                     <p className="mt-4 text-[12px] text-[#766d67]">Illustrative counterparties and accounts. Example data.</p>
                   </>
                 ) : (
-                  <p className="text-[13px] text-[#6f6660]">No payment order produced: the composite fell below the cut-off, so nothing is paid to the provider and the committed amount returns to the payer.</p>
+                  <p className="text-[13px] text-[#6f6660]">No payment order: the score fell below the cut-off. Nothing goes to the care provider. The full amount returns to the insurer.</p>
                 )}
               </div>
             </div>

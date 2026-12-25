@@ -14,7 +14,7 @@ export function contractSteps(c: Contract): Step[] {
   const verified = !!c.scores
   const settled = !!c.settlement
   return [
-    { label: "Committed", detail: `${chf(c.committedChf)} · held by custody partner`, done: true },
+    { label: "Committed", detail: `${chf(c.committedChf)} · held until checked`, done: true },
     { label: "Cohort enrolled", detail: `${c.cohortSize} patients from ${fmtDate(c.enrolledFrom)}`, done: true },
     {
       label: "Episode complete",
@@ -23,7 +23,7 @@ export function contractSteps(c: Contract): Step[] {
     },
     {
       label: "Verified",
-      detail: verified && c.scores ? `composite ${c.scores.composite} / ${c.cutoff} · ${fmtDate(evaluation?.at)}` : "awaiting evaluation",
+      detail: verified && c.scores ? `score ${c.scores.composite} of 100 · needed ${c.cutoff} · ${fmtDate(evaluation?.at)}` : "awaiting evaluation",
       done: verified,
       teal: verified && (c.scores?.composite ?? 0) >= c.cutoff,
     },

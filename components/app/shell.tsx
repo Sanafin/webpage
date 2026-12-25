@@ -27,7 +27,18 @@ export function AppShell({ children, contractCount }: { children: React.ReactNod
             </button>
           </form>
         </div>
-        <nav aria-label="App" className="px-3 pb-3 md:flex-1">
+        {/* Phones: the menu folds away so each screen starts with its own content. */}
+        <details className="group px-3 pb-2 md:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg px-2.5 text-[13.5px] text-[#1f1a17] [&::-webkit-details-marker]:hidden">
+            Menu
+            <span className="text-[12.5px] text-[#766d67] group-open:hidden">Show</span>
+            <span className="hidden text-[12.5px] text-[#766d67] group-open:inline">Hide</span>
+          </summary>
+          <nav aria-label="App" className="pt-1 pb-2">
+            <SidebarNav counts={{ "/app/contracts": contractCount }} />
+          </nav>
+        </details>
+        <nav aria-label="App" className="hidden px-3 pb-3 md:block md:flex-1">
           <SidebarNav counts={{ "/app/contracts": contractCount }} />
         </nav>
         <div className="hidden border-t border-[#ece7e2] p-3 md:block">

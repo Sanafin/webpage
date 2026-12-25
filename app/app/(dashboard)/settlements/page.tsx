@@ -25,8 +25,8 @@ export default async function SettlementsPage() {
               <TableHead className={`pl-5 ${th}`}>Settled</TableHead>
               <TableHead className={`${th}`}>Contract</TableHead>
               <TableHead className={`${th}`}>Action</TableHead>
-              <TableHead className={`text-right ${th}`}>To provider</TableHead>
-              <TableHead className={`text-right ${th}`}>To payer</TableHead>
+              <TableHead className={`text-right ${th}`}>To care provider</TableHead>
+              <TableHead className={`text-right ${th}`}>To insurer</TableHead>
               <TableHead className={`pr-5 text-right ${th}`}>Reference</TableHead>
             </TableRow>
           </TableHeader>

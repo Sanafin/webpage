@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { FileText, Home, Layers, Link2, ShieldCheck, Wallet, type LucideIcon } from "lucide-react"
+import { FilePlus, FileText, Home, Layers, Link2, ShieldCheck, Wallet, type LucideIcon } from "lucide-react"
 
 type Item = { href: string; label: string; icon: LucideIcon }
 
@@ -12,6 +12,7 @@ export const appNav: Array<{ label?: string; items: Item[] }> = [
   {
     items: [
       { href: "/app", label: "Home", icon: Home },
+      { href: "/app/new", label: "New proposal", icon: FilePlus },
       { href: "/app/contracts", label: "Contracts", icon: FileText },
       { href: "/app/settlements", label: "Settlements", icon: Wallet },
     ],
