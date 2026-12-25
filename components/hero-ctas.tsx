@@ -1,16 +1,18 @@
 "use client"
 
-import { Suspense } from "react"
 import Link from "next/link"
-import { useSearchParams } from "next/navigation"
 import { ArrowRight, Play } from "lucide-react"
+import { useHydrated } from "@/components/fx"
 import { CTA, studio } from "@/lib/site"
 
 // The CTA trio. `?for=investors` (used in founder outreach links) swaps the
-// secondary pill to the deck request so investors see their path first.
-function Ctas() {
-  const params = useSearchParams()
-  const investorFirst = params.get("for") === "investors"
+// secondary pill to the deck request so investors see their path first. The
+// query is read after hydration: a render-time search-param read would make Next
+// client-render this subtree, and the prerendered page would ship a dead span
+// where the primary CTA belongs. This way the three anchors are in the first HTML.
+export function HeroCtas() {
+  const hydrated = useHydrated()
+  const investorFirst = hydrated && new URLSearchParams(window.location.search).get("for") === "investors"
 
   return (
     <>
@@ -55,19 +57,5 @@ function Ctas() {
         Watch the film · 55 s
       </Link>
     </>
-  )
-}
-
-export function HeroCtas() {
-  return (
-    <Suspense
-      fallback={
-        <div className="flex flex-col sm:flex-row items-start gap-3">
-          <span className="inline-flex min-h-11 items-center rounded-full bg-[#d1480f] px-6 py-2.5 text-[15px] font-medium text-white">{CTA.buyer}</span>
-        </div>
-      }
-    >
-      <Ctas />
-    </Suspense>
   )
 }

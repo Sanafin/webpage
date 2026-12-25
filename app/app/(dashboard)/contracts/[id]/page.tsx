@@ -381,7 +381,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
                   <span className="font-mono text-[12px] tabular-nums text-[#766d67]">{fmtDateTime(e.at)}</span>
                   <span>{e.kind}</span>
                   <span className="min-w-0">
-                    <span className="block text-[#6f6660]">{e.text}</span>
+                    <span className="block wrap-anywhere text-[#6f6660]">{e.text}</span>
                     {e.hash && (
                       <span className="mt-1 block font-mono text-[11.5px] text-[#766d67]">
                         prev {shortHash(e.prevHash, 10)} → {shortHash(e.hash, 10)}

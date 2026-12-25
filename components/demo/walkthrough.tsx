@@ -60,7 +60,7 @@ export function Walkthrough({ compact = false }: { compact?: boolean }) {
     open(h.act)
   }, [open])
 
-  // Changing scenario replays the current act so the swap is visible.
+  // Changing scenario replays the current act while playing; paused, the frame swaps in place.
   function onScenario(s: Scenario) {
     if (s === scenario) return
     setScenario(s)

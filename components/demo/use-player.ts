@@ -89,11 +89,12 @@ export function usePlayer(
     setFinished(false)
   }, [])
 
-  // Replay the current act from the start without changing play state.
+  // Replay the current act from the start without changing play state. A paused
+  // player keeps its frame, so a swap shows at once instead of freezing at t = 0.
   const restart = useCallback(() => {
-    setT(reduce ? 1 : 0)
     setFinished(false)
-  }, [reduce])
+    if (playing) setT(reduce ? 1 : 0)
+  }, [playing, reduce])
 
   const togglePlay = useCallback(() => {
     if (finished) {
