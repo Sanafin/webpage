@@ -135,12 +135,12 @@ export const backers: Backer[] = [
 // then sellers, so the list mirrors the two sides of the contract.
 export const lois: Loi[] = [
   {
-    partnerType: "Swiss health insurers",
+    partnerType: "Swiss, German and Austrian health insurers",
     named: false,
     kind: "insurer",
     side: "buyer",
     loi: false,
-    country: "Switzerland",
+    country: "Switzerland, Germany and Austria",
     focus: "2027 pilot",
     status: "On board",
     stage: 1,
