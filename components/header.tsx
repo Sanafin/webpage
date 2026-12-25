@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react"
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion"
 import { CTA, studio } from "@/lib/site"
 import { AwardBar } from "@/components/award-badge"
+import { NewYearBar, Seasonal } from "@/components/new-year-greeting"
 
 const navLinks = [
   { href: "/#how", label: "How it works" },
@@ -52,7 +53,9 @@ export function Header({
     <header className="fixed top-0 left-0 right-0 z-50">
       {announce && (
         <div className={`overflow-hidden transition-[height] duration-300 motion-reduce:transition-none ${isScrolled ? "h-0" : "h-10"}`} aria-hidden={isScrolled} inert={isScrolled}>
-          <AwardBar />
+          <Seasonal fallback={<AwardBar />}>
+            <NewYearBar />
+          </Seasonal>
         </div>
       )}
       <div
