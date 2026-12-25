@@ -3,6 +3,8 @@ import { Hero } from "@/components/hero"
 import { Recognition } from "@/components/recognition"
 import { WhyWeExist } from "@/components/why-we-exist"
 import { ProblemSection } from "@/components/problem-section"
+import { TwoSides } from "@/components/two-sides"
+import { Implication } from "@/components/implication"
 import { HowItWorks } from "@/components/how-it-works"
 import { FounderNote } from "@/components/founder-note"
 import { AnywhereSection } from "@/components/anywhere-section"
@@ -21,8 +23,11 @@ export default function Home() {
         <Header announce />
         <main id="main" className="landing-page">
           <Hero />
-          <WhyWeExist />
+          {/* The story runs SPIN: situation, problem, implication, need-payoff, then the mechanism */}
           <ProblemSection />
+          <WhyWeExist />
+          <Implication />
+          <TwoSides />
           <HowItWorks />
           <FounderNote />
           <AnywhereSection />

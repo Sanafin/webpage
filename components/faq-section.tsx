@@ -19,6 +19,10 @@ const groups = [
         link: { href: "/pilot", label: "Read the invitation" },
       },
       {
+        q: "Does this only work for care that is already reimbursed?",
+        a: "No. It works for both. For care you already pay for, the contract adds a result the clinic is paid on, so you stop paying full price for care that does not perform. For new treatments or services that are not reimbursed yet, you can try them and pay only when they work, instead of carrying the whole risk.",
+      },
+      {
         q: "How do I trust the measurement?",
         a: "The check is independent of both the insurer and the clinic. It scores the result against the Swiss WZW standard for cost-effectiveness, and the method is published. Every verdict comes with an audit record. Either side can re-run it on their own computer.",
       },
@@ -40,6 +44,10 @@ const groups = [
     id: "providers",
     label: "Care providers",
     faqs: [
+      {
+        q: "Who counts as a care provider here?",
+        a: "Anyone who delivers care and can show a result: clinics, hospitals, digital health companies, drug and device makers. If fee-for-service does not pay you for the outcomes you deliver, a Sanafin contract can. If your product is new and not reimbursed yet, a contract with an insurer that pays on results is a way into the market.",
+      },
       {
         q: "What does Sanafin cost?",
         a: "A platform licence, a fee per enrolled patient, and a fee per verified outcome. The first pilot is a fixed price agreed on the call.",

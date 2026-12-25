@@ -2,7 +2,7 @@ import { Fn } from "@/components/fn"
 import { Reveal } from "@/components/reveal"
 import { CountUp, Parallax, Words } from "@/components/fx"
 
-// The problem as the deck tells it: one line, three people, three numbers. Each figure
+// SPIN, step one: the situation. How care is paid today, in three people and three numbers. Each figure
 // sits under the photo of the person it happens to, so the statistic has a face before
 // it has a caption. Photos are stock, posed by models, and say so once in the caption.
 
@@ -41,11 +41,13 @@ export function ProblemSection() {
     <section id="problem" aria-labelledby="problem-title" className="relative scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6">
         <Reveal className="mb-12 max-w-3xl">
+          <p className="mb-4 text-[13px] text-[#6f6660]">Where care stands today</p>
           <h2 id="problem-title" className="font-display text-4xl sm:text-5xl leading-[1.04] text-[#1f1a17]">
-            <Words text="Money can't tell valuable care from merely billable care." />
+            <Words text="Care is paid for what is done." />
           </h2>
           <p className="mt-5 max-w-xl text-base sm:text-lg text-[#6f6660]">
-            Whether patients get healthier doesn&apos;t change the bill. As an insurer, you pay either way.
+            Insurers pay per visit, per pill, per procedure. Clinics earn the same way. New treatments wait years to be
+            reimbursed. Nobody is paid for whether the patient got better.
           </p>
         </Reveal>
 

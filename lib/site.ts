@@ -4,13 +4,13 @@
 export const site = {
   name: "Sanafin",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sanafin.tech",
-  tagline: "Pay for health outcomes.",
-  title: "Sanafin | Pay for health outcomes",
+  tagline: "Contracts that pay for health outcomes.",
+  title: "Sanafin | Contracts that pay for health outcomes",
   description:
-    "Sanafin helps health insurers pay for health outcomes: the insurer and the clinic agree what a result is and how it is paid, an independent check confirms the result, and then the money moves. Started with metabolic health in Switzerland. Now looking for Swiss health insurers for a funded 2027 pilot. Funds sit with a licensed custody partner, never with Sanafin.",
+    "Sanafin is the contracting platform for outcome-based payment in health care. Insurers and care providers agree what result counts, who checks it and what is paid when it is reached, for care that is already reimbursed and for new care that is not yet. Sanafin's research-based risk-sharing algorithms set terms both sides can win with. An independent check confirms the result, then the money moves. Started with metabolic health in Switzerland. Now looking for Swiss health insurers for a funded 2027 pilot. Funds sit with a licensed custody partner, never with Sanafin.",
   // The one-sentence positioning every section is built on.
   positioning:
-    "Sanafin lets health insurers pay for health outcomes: the insurer and the clinic agree what a result is and how it is paid, the clinic delivers the care, an independent check confirms the result, and then the money moves. Funds sit with a licensed custody partner, never with Sanafin.",
+    "Sanafin is the contracting platform for outcome-based payment in health care: those who pay for care and those who deliver it agree what result counts, who checks it and what is paid when it is reached, for reimbursed care and for new care that is not yet reimbursed. An independent check confirms the result, then the money moves. Funds sit with a licensed custody partner, never with Sanafin.",
   doodleUrl: "https://doodle.com/bp/wasumekniran/discover-sanafin",
   linkedin: "https://linkedin.com/company/sanafin",
   ceo: { name: "Dr. Wasu Mekniran", firstName: "Wasu", title: "CEO" },

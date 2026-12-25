@@ -57,10 +57,10 @@ function Glyph({ step }: { step: 0 | 1 | 2 | 3 }) {
 }
 
 const steps = [
-  { title: "Insurer commits", body: "A fixed budget, held by a licensed custodian." },
+  { title: "Both sides sign", body: "Insurer and care provider agree the result, the check and the price. The budget goes to a licensed custodian." },
   { title: "Care is delivered", body: "Any clinic, any treatment. Results are measured as usual." },
-  { title: "Outcome verified", body: "An independent check compares the result to a target agreed up front." },
-  { title: "Payment released", body: "Pass: the clinic is paid as agreed. Miss: the money goes back to the insurer." },
+  { title: "Outcome verified", body: "An independent check compares the result to the target agreed up front." },
+  { title: "Payment released", body: "Pass: the provider is paid as agreed. Miss: the money goes back to the insurer." },
 ] as const
 
 // One step on the rail (Runway / Linear pattern): picture, a hairline that draws itself as

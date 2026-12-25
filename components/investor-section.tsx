@@ -6,7 +6,7 @@ import { Reveal } from "@/components/reveal"
 
 
 const inTheDeck = [
-  "Why insurers switch to paying for results",
+  "Why insurers and care providers switch to paying for results",
   "How evaluation and payment release work",
   "Traction, team and the next 24 months",
 ]
