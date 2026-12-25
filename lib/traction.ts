@@ -25,6 +25,51 @@ export type Backer = {
   logoClass?: string
 }
 
+// The four modes of the platform: two sides, each for care that is reimbursed today and
+// care that is not yet. The timeline groups partners by mode so all four are visible.
+export type ModeId = "pay-reimbursed" | "pay-new" | "deliver-reimbursed" | "deliver-new"
+
+export type Mode = {
+  id: ModeId
+  side: "buyer" | "seller"
+  // Plain words for the side and the pathway type, shown as the group heading
+  who: string
+  pathway: "Care reimbursed today" | "Care not yet reimbursed"
+  // What this side comes for, one line
+  goal: string
+}
+
+export const modes: Mode[] = [
+  {
+    id: "pay-reimbursed",
+    side: "buyer",
+    who: "Pays for care",
+    pathway: "Care reimbursed today",
+    goal: "Pay for results in care you already pay for.",
+  },
+  {
+    id: "pay-new",
+    side: "buyer",
+    who: "Pays for care",
+    pathway: "Care not yet reimbursed",
+    goal: "Try something new without carrying the risk.",
+  },
+  {
+    id: "deliver-reimbursed",
+    side: "seller",
+    who: "Delivers care",
+    pathway: "Care reimbursed today",
+    goal: "Get rewarded for the outcomes you deliver.",
+  },
+  {
+    id: "deliver-new",
+    side: "seller",
+    who: "Delivers care",
+    pathway: "Care not yet reimbursed",
+    goal: "Reach the market with a new product, paid when it works.",
+  },
+]
+
 export type Loi = {
   // Partner described by type. Set `named` to true only with written permission.
   partnerType: string
@@ -33,6 +78,8 @@ export type Loi = {
   kind: "insurer" | "hospital" | "digital-health" | "university" | "provider"
   // Which side of the contract this partner sits on
   side: "buyer" | "seller"
+  // Which of the four modes the partnership is in: side x whether the care is reimbursed today
+  mode: ModeId
   // False for partners on board without a signed letter; they stay out of the LOI count
   loi?: boolean
   country: string
@@ -138,6 +185,7 @@ export const lois: Loi[] = [
     partnerType: "Swiss, German and Austrian health insurers",
     named: false,
     kind: "insurer",
+    mode: "pay-new",
     side: "buyer",
     loi: false,
     country: "Switzerland, Germany and Austria",
@@ -150,6 +198,7 @@ export const lois: Loi[] = [
     name: "HOCH Ostschweiz",
     named: false,
     kind: "hospital",
+    mode: "deliver-reimbursed",
     side: "seller",
     country: "Switzerland",
     focus: "Diabetes care",
@@ -162,6 +211,7 @@ export const lois: Loi[] = [
     name: "Elysia Solutions GmbH",
     named: false,
     kind: "digital-health",
+    mode: "deliver-new",
     side: "seller",
     country: "Switzerland",
     focus: "Pilot partner",
@@ -172,6 +222,7 @@ export const lois: Loi[] = [
     partnerType: "University longevity medicine centre",
     named: false,
     kind: "university",
+    mode: "deliver-new",
     side: "seller",
     country: "Switzerland",
     focus: "Validation",
@@ -182,6 +233,7 @@ export const lois: Loi[] = [
     partnerType: "Preventive health provider",
     named: false,
     kind: "provider",
+    mode: "deliver-new",
     side: "seller",
     country: "Switzerland",
     focus: "Validation",
