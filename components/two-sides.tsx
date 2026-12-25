@@ -21,7 +21,7 @@ export function TwoSides() {
           </p>
         </Reveal>
 
-        <Reveal className="relative overflow-hidden rounded-[32px] bg-[#f5f1ed] px-4 py-8 sm:px-8 sm:py-10 md:px-12">
+        <Reveal y={40}>
           <TwoSidesDiagram />
         </Reveal>
       </div>
