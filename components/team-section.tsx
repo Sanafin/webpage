@@ -23,7 +23,7 @@ const team: Person[] = [
   {
     name: "Dr. Wasu Mekniran",
     title: "CEO",
-    credential: "PhD healthcare financing · **ETH Zurich**",
+    credential: "PhD sustainable finance in healthcare · **ETH Zurich**",
     photo: wasuProfile,
     linkedin: "https://www.linkedin.com/in/wasumekniran/",
   },

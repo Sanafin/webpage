@@ -3,60 +3,69 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Reveal } from "@/components/reveal"
 import { site } from "@/lib/site"
-import wasuProfile from "@/components/ui/profiles/wasu_profile.webp"
+import wasuCutout from "@/components/ui/profiles/wasu_cutout.webp"
 
-// A face and the mission right after the pilot ask: the CEO's portrait beside what Sanafin
-// is for and what it expects to achieve, by when. Every line repeats a fact already on the
-// page; the first milestone is the 2027 pilot. A plain plate; the block pulls up into place.
+// The mission band: a face and one line, the way Headspace and sweetgreen set a mission
+// (big type on a warm plate, the person cut out against a bold shape). Few words: the
+// milestones are three short rows. Every line repeats a fact already on the page.
 
 const milestones = [
-  { when: "2027", what: "The first outcome contracts in Swiss metabolic health: an insurer, a clinic, an independent check." },
-  { when: "Next", what: "Every chronic condition where a result can be measured and paid for." },
-  { when: "Then", what: "Every health system. The same contract, four fields, any currency." },
+  { when: "2027", what: "Swiss metabolic health. One insurer, one clinic, one check." },
+  { when: "Next", what: "Every chronic condition with a result that can be measured." },
+  { when: "Then", what: "Every health system. Same contract, any currency." },
 ] as const
+
 export function FounderNote() {
   return (
     <section id="founders" aria-labelledby="founder-note-title" className="relative !py-0">
       <div className="max-w-7xl mx-auto px-6 py-6">
-        <Reveal y={56} className="relative overflow-hidden rounded-[32px] bg-[#f5f1ed] p-6 sm:p-8 md:p-10">
-          <div className="grid items-center gap-8 md:grid-cols-[minmax(0,280px)_1fr] md:gap-14 lg:grid-cols-[minmax(0,320px)_1fr]">
-            <div className="relative aspect-[4/5] w-40 overflow-hidden rounded-[24px] bg-[#fbfaf8] sm:w-48 md:w-full">
-              <Image
-                src={wasuProfile}
-                alt={`${site.ceo.name}, ${site.ceo.title} of Sanafin`}
-                fill
-                sizes="(min-width: 1024px) 320px, (min-width: 768px) 280px, 192px"
-                className="object-cover object-top"
-              />
-            </div>
-            <div className="max-w-2xl md:py-6">
+        <Reveal y={56} className="relative overflow-hidden rounded-[32px] bg-[#efe3d6]">
+          <div className="grid md:grid-cols-[1.15fr_1fr]">
+            <div className="relative z-10 p-7 sm:p-10 md:p-14 lg:p-16">
               <p className="text-[13px] text-[#6f6660]">Our mission</p>
-              <h2 id="founder-note-title" className="mt-3 font-display text-2xl leading-snug text-balance text-[#1f1a17] sm:text-3xl md:text-[2.2rem] md:leading-[1.2]">
-                Care paid for the results it brings, in every health system.
+              <h2
+                id="founder-note-title"
+                className="mt-4 font-display text-[2.1rem] leading-[1.08] text-[#1f1a17] sm:text-5xl md:text-[3.4rem] lg:text-[3.8rem]"
+              >
+                Care paid for the <em className="font-serif italic font-normal">results</em> it brings.
               </h2>
-              <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-[#6f6660]">
-                Today care is paid only for what is done. We write contracts that add a result both sides agree on,
-                checked by an independent party, paid when it is reached.
+              <p className="mt-5 max-w-md text-[17px] leading-relaxed text-[#6f6660] sm:text-lg">
+                In every health system. Starting in Switzerland.
               </p>
-              <ul className="mt-7 max-w-xl divide-y divide-[#e6dfd8] border-y border-[#e6dfd8]">
+              <ul className="mt-8 max-w-md divide-y divide-[#dfd0c0] border-y border-[#dfd0c0]">
                 {milestones.map((m) => (
-                  <li key={m.when} className="grid gap-1 py-3 sm:grid-cols-[72px_1fr] sm:gap-6">
+                  <li key={m.when} className="grid grid-cols-[56px_1fr] gap-4 py-3">
                     <span className="text-[15px] text-[#1f1a17]">{m.when}</span>
                     <span className="text-[15px] leading-snug text-[#6f6660]">{m.what}</span>
                   </li>
                 ))}
               </ul>
-              <footer className="mt-7 text-[15px] leading-relaxed text-[#6f6660]">
+              <footer className="mt-8 text-[15px] leading-relaxed text-[#6f6660]">
                 <span className="block font-medium text-[#1f1a17]">{site.ceo.name}</span>
-                {site.ceo.title} · PhD in healthcare financing, ETH Zurich
+                {site.ceo.title} · PhD in sustainable finance in healthcare, ETH Zurich
               </footer>
               <Link
                 href="#team"
-                className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-[15px] text-[#1f1a17] underline decoration-[#d9d1ca] underline-offset-4 hover:decoration-[#1f1a17]"
+                className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-[15px] text-[#1f1a17] underline decoration-[#cdbba7] underline-offset-4 hover:decoration-[#1f1a17]"
               >
                 Meet the team
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
+            </div>
+
+            {/* The portrait rises out of a brass disc and is cut by the band's bottom edge. */}
+            <div className="relative order-first h-[300px] overflow-hidden [clip-path:inset(0)] sm:h-[360px] md:order-none md:h-auto md:min-h-[560px] md:overflow-visible md:[clip-path:none]">
+              <div
+                aria-hidden="true"
+                className="absolute left-1/2 bottom-[-35%] aspect-square w-[110%] -translate-x-1/2 rounded-full bg-[#e0a85a] md:left-auto md:right-[6%] md:bottom-[-14%] md:w-[88%] md:max-w-[520px] md:translate-x-0"
+              />
+              <Image
+                src={wasuCutout}
+                alt={`${site.ceo.name}, ${site.ceo.title} of Sanafin`}
+                sizes="(min-width: 1024px) 480px, (min-width: 768px) 40vw, 80vw"
+                className="absolute bottom-0 left-1/2 h-[96%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom md:left-auto md:right-[2%] md:h-[92%] md:translate-x-0"
+                priority={false}
+              />
             </div>
           </div>
         </Reveal>
