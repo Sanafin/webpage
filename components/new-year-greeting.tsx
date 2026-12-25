@@ -46,48 +46,53 @@ export function NewYearBar() {
 export function NewYearGreeting() {
   return (
     <Seasonal>
-      <section id="new-year" aria-labelledby="new-year-title" className="relative !pt-4 !pb-6 md:!pt-6 md:!pb-10">
-        <div className="max-w-7xl mx-auto px-6">
-          <Reveal className="grid items-center gap-10 md:grid-cols-[1fr_minmax(0,520px)] md:gap-16 lg:grid-cols-[1fr_minmax(0,560px)]">
-            <div className="max-w-md">
-              <h2 id="new-year-title" className="font-display text-[2rem] leading-[1.08] text-[#1f1a17] sm:text-[2.5rem]">
-                Happy New Year.
-              </h2>
-              <p className="mt-5 text-[16px] leading-relaxed text-[#6f6660] sm:text-[17px]">
-                Thank you to the clinics, insurers, researchers and programmes who worked with us in {NEW_YEAR.year - 1}.
-                In {NEW_YEAR.year} we run our first pilots. Here is to a year where good care gets paid for the results it
-                brings.
-              </p>
-              <p className="mt-5 text-[14px] text-[#766d67]">The Sanafin team, St. Gallen</p>
-              <Link
-                href="/pilot"
-                className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-[15px] text-[#1f1a17] underline decoration-[#d9d1ca] underline-offset-4 hover:decoration-[#1f1a17]"
-              >
-                See the {NEW_YEAR.year} pilot
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
+      <section id="new-year" aria-labelledby="new-year-title" className="relative !py-0">
+        <Reveal className="relative isolate overflow-hidden">
+          {/* The still is the band itself: stretched edge to edge, the brass 2027 on the right,
+              the note sitting in the empty linen on the left. Phones get the square crop with
+              the marbles low in the frame and the note above them. */}
+          <picture>
+            <source media="(min-width: 48rem)" srcSet="/media/new-year-2027.webp" width={2400} height={1600} />
+            <img
+              src="/media/new-year-2027-square.webp"
+              alt={`Brass numerals reading ${NEW_YEAR.year} on cream linen, with a thin brass line and two glass marbles, one teal and one amber, resting just past it`}
+              width={1200}
+              height={1200}
+              loading="lazy"
+              className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_82%] md:object-[72%_50%]"
+            />
+          </picture>
+          {/* A breath of paper behind the words so they read on the weave, fading out before the numerals */}
+          <div
+            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(251,250,248,0.82)_0%,rgba(251,250,248,0.55)_45%,rgba(251,250,248,0)_70%)] md:bg-[linear-gradient(90deg,rgba(251,250,248,0.78)_0%,rgba(251,250,248,0.55)_38%,rgba(251,250,248,0)_60%)]"
+            aria-hidden="true"
+          />
 
-            <figure className="md:justify-self-end w-full">
-              <div className="overflow-hidden rounded-[24px] bg-[#f5f1ed]">
-                <picture>
-                  <source media="(min-width: 48rem)" srcSet="/media/new-year-2027.webp" width={1600} height={1067} />
-                  <img
-                    src="/media/new-year-2027-square.webp"
-                    alt={`Brass numerals reading ${NEW_YEAR.year} on cream linen, with a thin brass line and two glass marbles, one teal and one amber, resting just past it`}
-                    width={1000}
-                    height={1000}
-                    loading="lazy"
-                    className="block h-auto w-full"
-                  />
-                </picture>
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="flex min-h-[640px] flex-col justify-start py-14 sm:min-h-[560px] md:min-h-[520px] md:justify-center md:py-24 lg:min-h-[580px]">
+              <div className="max-w-md">
+                <h2 id="new-year-title" className="font-display text-[2.2rem] leading-[1.06] text-[#1f1a17] sm:text-[2.8rem]">
+                  Happy New Year.
+                </h2>
+                <p className="mt-5 text-[16px] leading-relaxed text-[#5f5650] sm:text-[17px]">
+                  Thank you to the clinics, insurers, researchers and programmes who worked with us in {NEW_YEAR.year - 1}.
+                  In {NEW_YEAR.year} we run our first pilots. Here is to a year where good care gets paid for the results
+                  it brings.
+                </p>
+                <p className="mt-5 text-[14px] text-[#6f6660]">The Sanafin team, St. Gallen</p>
+                <Link
+                  href="/pilot"
+                  className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-[15px] text-[#1f1a17] underline decoration-[#c9b58f] underline-offset-4 hover:decoration-[#1f1a17]"
+                >
+                  See the {NEW_YEAR.year} pilot
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
-              <figcaption className="mt-3 text-[13px] text-[#766d67]">
-                Two marbles past the line: our way of saying a result was reached. Illustration.
-              </figcaption>
-            </figure>
-          </Reveal>
-        </div>
+            </div>
+          </div>
+
+          <p className="absolute bottom-4 right-6 text-[12px] text-[#6f6660]">Illustration</p>
+        </Reveal>
       </section>
     </Seasonal>
   )
