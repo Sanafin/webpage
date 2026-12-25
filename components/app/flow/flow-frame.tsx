@@ -1,4 +1,4 @@
-import type { Mode } from "@/lib/app/modes"
+import type { Track } from "@/lib/app/modes"
 import { Reveal } from "@/components/reveal"
 import { StepRail } from "@/components/app/flow/step-rail"
 import { ModeLine } from "@/components/app/flow/mode-line"
@@ -8,14 +8,14 @@ import { ModeLine } from "@/components/app/flow/mode-line"
 export function FlowFrame({
   step,
   state,
-  mode,
+  track,
   title,
   lead,
   children,
 }: {
   step: number
   state: Record<string, string | undefined>
-  mode: Mode | null
+  track: Track | null
   title: string
   lead?: React.ReactNode
   children: React.ReactNode
@@ -23,7 +23,7 @@ export function FlowFrame({
   return (
     <div className="mx-auto max-w-4xl">
       <StepRail current={step} state={state} />
-      {mode && <ModeLine mode={mode} className="-mt-3 mb-2" />}
+      {track && <ModeLine track={track} className="-mt-3 mb-2" />}
       <Reveal as="section" y={12}>
         <h1 className="font-display text-[28px] leading-tight tracking-tight sm:text-[34px]">{title}</h1>
         {lead && <p className="mt-2 max-w-md text-[15px] leading-relaxed text-[#6f6660]">{lead}</p>}

@@ -1,20 +1,19 @@
 import type { Contract } from "@/lib/demo/types"
 import { chf, getTemplate } from "@/lib/demo/data"
-import { beforeForm, type Mode } from "@/lib/app/modes"
+import { beforeForm } from "@/lib/app/modes"
 import type { Before } from "@/lib/app/mode-server"
 
 export const programmeName = (c: Contract) => c.name.split(" · ")[0]
 
 // Today's terms on the left (what the visitor typed), the proposed terms on the right
 // (the fixture contract). No maths between the two: a split, not a calculation.
-export function BeforeAfter({ before, contract: c, mode }: { before: Before; contract: Contract; mode: Mode | null }) {
-  const side = mode?.side ?? "pay"
+export function BeforeAfter({ before, contract: c }: { before: Before; contract: Contract }) {
   const t = getTemplate()
   const base = Math.round(c.baseShare * 100)
   const rows: Array<[string, string | undefined, string]> = [
     [beforeForm.paid.replace("?", ""), before.paid, `${chf(c.perPatientChf)} per patient · ${base} % base, ${100 - base} % on results`],
     [beforeForm.forWhat.replace("?", ""), before.forWhat, `${programmeName(c)} · three results over ${t.episodeMonths} months`],
-    [beforeForm.toWhom[side].replace("?", ""), before.toWhom, side === "pay" ? c.provider : c.payer],
+    [beforeForm.between.replace("?", ""), before.between, `${c.payer} → ${c.provider}`],
   ]
   return (
     <section aria-label="Today and proposed" className="mb-8 grid overflow-hidden rounded-[24px] border border-[#ece7e2] bg-white md:grid-cols-2">

@@ -13,8 +13,8 @@ import { ProgressTrack } from "@/components/app/progress-track"
 import { fmtDate, fmtDateTime, num, pct, signed, th } from "@/components/app/format"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { engineTerms, flowCopy, isBuyer, ruleWords } from "@/lib/app/modes"
-import { readBefore, readMode, one, type SP } from "@/lib/app/mode-server"
+import { engineTerms, flowCopy, ruleWords } from "@/lib/app/modes"
+import { readBefore, readTrack, one, type SP } from "@/lib/app/mode-server"
 import { ModeLine } from "@/components/app/flow/mode-line"
 import { BeforeAfter } from "@/components/app/flow/before-after"
 import { TermsPlates } from "@/components/app/terms-plates"
@@ -42,11 +42,11 @@ export default async function ContractPage({ params, searchParams }: { params: P
   await requireSession()
   const { id } = await params
   const sp = await searchParams
-  const mode = await readMode(sp)
+  const track = await readTrack(sp)
   const before = readBefore(sp)
   const proposal = one(sp, "proposal") === "1"
-  // The visitor's value first: buyers see the money, sellers see the verification.
-  const tabOrder = mode && isBuyer(mode) ? (["settlement", "verification", "patients", "audit"] as const) : (["verification", "patients", "settlement", "audit"] as const)
+  // Both sides read the same page: the verified result first, then what it paid.
+  const tabOrder = ["verification", "settlement", "patients", "audit"] as const
   const tabLabels = { verification: "Verification", patients: "Patients", settlement: "Settlement", audit: "Audit log" }
   const c = await fetchContract(id)
   if (!c) notFound()
@@ -56,7 +56,7 @@ export default async function ContractPage({ params, searchParams }: { params: P
 
   return (
     <>
-      {mode && <ModeLine mode={mode} className="-mt-3 mb-2" />}
+      {track && <ModeLine track={track} className="-mt-3 mb-2" />}
       {proposal && (
         <p role="status" className="mb-5 rounded-2xl border border-[#ece7e2] bg-white px-4 py-3 text-[13.5px] text-[#1f1a17]">
           {flowCopy.proposalBanner}
@@ -83,7 +83,7 @@ export default async function ContractPage({ params, searchParams }: { params: P
         <ProgressTrack contract={c} />
       </section>
 
-      {before && <BeforeAfter before={before} contract={c} mode={mode} />}
+      {before && <BeforeAfter before={before} contract={c} />}
 
       {/* Terms: the plate group for this screen */}
       <TermsPlates contract={c} cutoffLabel={engineTerms.cutoff} />

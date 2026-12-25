@@ -3,107 +3,77 @@
 // one table. Figures are never written here: screens take them from the fixtures
 // (lib/demo/fixtures.json) through lib/demo/data.ts. Client-safe; no server imports.
 
-export type Side = "pay" | "deliver"
-export type Goal = "reimbursed" | "new"
+export type Track = "reimbursed" | "new"
 export type Start = "blank" | "ffs" | "outcome"
-export type Mode = { side: Side; goal: Goal }
+
+// Every contract has both sides, so the flow asks one thing only: is the care
+// already reimbursed? Each screen then shows what the insurer and the care
+// provider (or maker) each get. Both sides win is the message.
 
 // ------------------------------------------------------------------ Screen 0
-export const sides: Record<Side, { tile: string; who: string; you: string }> = {
-  pay: {
-    tile: "I pay for care",
-    who: "Health insurers, cantons, employers, pension and accident funds.",
-    you: "You pay for care",
-  },
-  deliver: {
-    tile: "I deliver care",
-    who: "Clinics, hospitals, care programmes, digital health, medtech and pharma.",
-    you: "You deliver care",
-  },
-}
-
-export type ModeCopy = {
-  /** Screen 0 tile, bold line */
+export type TrackCopy = {
+  /** Screen 0 tile: small label, bold line, one line under it */
+  label: string
   tile: string
-  /** Screen 0 tile, one line under it */
   tileLine: string
-  /** The short goal in the mode line: "You pay for care · {short} · change" */
+  /** One line per side under the tile */
+  buyerLine: string
+  sellerLine: string
+  /** The short track in the mode line: "{short} · change" */
   short: string
-  /** Screen 2 heading */
-  resultHeading: string
-  /** Screen 2 lead, one sentence */
+  /** What the selling side is called in this track */
+  seller: string
+  /** Screen 2 */
   resultLead: string
-  /** Screen 3 lead: buyers hear what comes back, sellers what is released */
+  /** Screen 3 */
   moneyLead: string
-  /** Screen 3: the sentence above the funds bars */
-  moneyFirst: string
-  /** Screen 4 value card title */
+  /** Screen 4 value card: one title, then one half per side */
   valueTitle: string
-  /** Screen 4 value card, one line under the figure */
-  valueLine: string
-  /** One line naming the other side's gain. Both sides win. */
-  otherSide: string
-  /** Who the proposal goes to, in plain words */
-  otherParty: string
+  buyerTitle: string
+  buyerLine2: string
+  sellerTitle: string
+  sellerLine2: string
 }
 
-export const modes: Record<Side, Record<Goal, ModeCopy>> = {
-  pay: {
-    reimbursed: {
-      tile: "Pay for results in care you already pay for.",
-      tileLine: "Save over time through better care. Pay less for care that does not perform.",
-      short: "results in care you already pay for",
-      resultHeading: "What you pay for",
-      resultLead: "Part of each payment follows these results.",
-      moneyLead: "Results not met? Money comes back to you.",
-      moneyFirst: "What comes back to you, and what is released.",
-      valueTitle: "Returned to you if results are not met",
-      valueLine: "The outcome-linked share that was not earned.",
-      otherSide: "Your care provider earns more for better results.",
-      otherParty: "care provider",
-    },
-    new: {
-      tile: "Try something new without carrying the risk.",
-      tileLine: "Pay for a new product or programme only when it works.",
-      short: "something new, without the risk",
-      resultHeading: "What you pay for",
-      resultLead: "You pay when these results are met.",
-      moneyLead: "If it does not work, your money comes back.",
-      moneyFirst: "What comes back to you, and what is released.",
-      valueTitle: "You pay only when it works",
-      valueLine: "Released when it works. Returned when it does not.",
-      otherSide: "The maker gets a fair way into the system.",
-      otherParty: "maker",
-    },
+export const tracks: Record<Track, TrackCopy> = {
+  reimbursed: {
+    label: "Already reimbursed",
+    tile: "Pay for results in care that is already paid for.",
+    tileLine: "Fee-for-service does not pay for results. This contract does.",
+    buyerLine: "Save over time. Pay less for care that does not perform.",
+    sellerLine: "Get rewarded for the outcomes you deliver.",
+    short: "Care that is already reimbursed",
+    seller: "care provider",
+    resultLead: "Part of each payment follows these results.",
+    moneyLead: "Released when results are met. Returned when they are not.",
+    valueTitle: "What each side gets",
+    buyerTitle: "For the insurer",
+    buyerLine2: "Returned if results are not met.",
+    sellerTitle: "For the care provider",
+    sellerLine2: "Released on verified results.",
   },
-  deliver: {
-    reimbursed: {
-      tile: "Get rewarded for the outcomes you deliver.",
-      tileLine: "Fee-for-service does not pay for results. This contract does.",
-      short: "rewarded for the outcomes you deliver",
-      resultHeading: "What you commit to deliver",
-      resultLead: "Meet these results and the outcome-linked share is yours.",
-      moneyLead: "Results met? The money is released to you.",
-      moneyFirst: "What is released to you, and what goes back.",
-      valueTitle: "Released to you on verified results",
-      valueLine: "Your base payment plus the outcome-linked share earned.",
-      otherSide: "The insurer pays for results it can check.",
-      otherParty: "insurer",
-    },
-    new: {
-      tile: "Get market access for a new product or service.",
-      tileLine: "Enter the system through a contract that pays when your product works.",
-      short: "market access for a new product",
-      resultHeading: "What you commit to deliver",
-      resultLead: "Show these results and your product gets paid.",
-      moneyLead: "Results met? The money is released to you.",
-      moneyFirst: "What is released to you, and what goes back.",
-      valueTitle: "Your product paid for on results, inside the system",
-      valueLine: "Paid through a contract, not a one-off trial.",
-      otherSide: "The insurer tries it without carrying the risk.",
-      otherParty: "insurer",
-    },
+  new: {
+    label: "Not yet reimbursed",
+    tile: "Bring in something new, paid when it works.",
+    tileLine: "A contract that pays for a new product or programme on results.",
+    buyerLine: "Try something new without carrying the risk.",
+    sellerLine: "Get market access for a new product or service.",
+    short: "Care that is not yet reimbursed",
+    seller: "maker",
+    resultLead: "The product is paid for when these results are met.",
+    moneyLead: "Released when it works. Returned when it does not.",
+    valueTitle: "What each side gets",
+    buyerTitle: "For the insurer",
+    buyerLine2: "You pay only when it works.",
+    sellerTitle: "For the maker",
+    sellerLine2: "Your product paid for on results, inside the system.",
   },
+}
+
+export const chooser = {
+  question: "Is the care already reimbursed?",
+  buyer: "Insurer",
+  seller: "Care provider or maker",
 }
 
 // ------------------------------------------------------------------ Screen 1
@@ -119,8 +89,8 @@ export const beforeForm = {
   paidHint: "For example CHF 1,500 per patient",
   forWhat: "For what?",
   forWhatHint: "For example six coaching sessions",
-  toWhom: { pay: "To whom?", deliver: "By whom?" } as Record<Side, string>,
-  toWhomHint: { pay: "For example a clinic network", deliver: "For example a health insurer" } as Record<Side, string>,
+  between: "Between whom?",
+  betweenHint: "For example an insurer and a clinic network",
   file: "Add the contract file",
   fileHint: "PDF or Word. It stays on your device.",
   fileChosen: "Added",
@@ -132,7 +102,7 @@ export const beforeForm = {
 
 // ------------------------------------------------------------------ Steps
 export const steps = [
-  { slug: "", label: "Who and why" },
+  { slug: "", label: "Kind of care" },
   { slug: "start", label: "Starting point" },
   { slug: "result", label: "The result" },
   { slug: "money", label: "The money" },
@@ -140,8 +110,7 @@ export const steps = [
 ] as const
 
 export const stepHeadings = {
-  who: "Who are you?",
-  why: "What are you here for?",
+  result: "What counts as a result",
   start: "Start from?",
   money: "Set the money",
   review: "Review and propose",
@@ -182,34 +151,18 @@ export const engineTerms = {
 }
 
 // ------------------------------------------------------------------ Helpers
-export function parseMode(sp: { side?: unknown; goal?: unknown }): Mode | null {
-  const side = sp.side === "pay" || sp.side === "deliver" ? sp.side : null
-  const goal = sp.goal === "reimbursed" || sp.goal === "new" ? sp.goal : null
-  return side && goal ? { side, goal } : null
-}
-
-export function parseSide(v: unknown): Side | null {
-  return v === "pay" || v === "deliver" ? v : null
-}
+export const parseTrack = (v: unknown): Track | null => (v === "reimbursed" || v === "new" ? v : null)
 
 export function parseStart(v: unknown): Start {
   return v === "ffs" || v === "outcome" ? v : "blank"
 }
 
-export const MODE_COOKIE = "sf_mode"
-export const modeCookieValue = (m: Mode) => `${m.side}.${m.goal}`
-export function parseModeCookie(v: string | undefined): Mode | null {
-  if (!v) return null
-  const [side, goal] = v.split(".")
-  return parseMode({ side, goal })
-}
+export const TRACK_COOKIE = "sf_track"
 
-/** Builds an /app/new URL that carries the whole flow state in search params. */
+/** Builds a URL that carries the whole flow state in search params. */
 export function flowHref(path: string, state: Record<string, string | undefined | null>) {
   const q = new URLSearchParams()
   for (const [k, v] of Object.entries(state)) if (v) q.set(k, v)
   const s = q.toString()
   return s ? `${path}?${s}` : path
 }
-
-export const isBuyer = (m: Mode) => m.side === "pay"

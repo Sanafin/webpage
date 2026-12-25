@@ -3,7 +3,7 @@ import Link from "next/link"
 import { redirect } from "next/navigation"
 import { requireSession } from "@/lib/app-auth"
 import { beforeForm, flowCopy, flowHref, parseStart, starts, stepHeadings, type Start } from "@/lib/app/modes"
-import { carry, one, readBefore, readMode, type SP } from "@/lib/app/mode-server"
+import { carry, one, readBefore, readTrack, type SP } from "@/lib/app/mode-server"
 import { chf, getContract, getTemplate } from "@/lib/demo/data"
 import { FlowFrame, FlowNav, btnInk, btnQuiet } from "@/components/app/flow/flow-frame"
 import { FileDrop } from "@/components/app/flow/file-drop"
@@ -17,23 +17,23 @@ const field =
 export default async function StartPage({ searchParams }: { searchParams: Promise<SP> }) {
   await requireSession()
   const sp = await searchParams
-  const mode = await readMode(sp)
-  if (!mode) redirect("/app/new")
+  const track = await readTrack(sp)
+  if (!track) redirect("/app/new")
   const start = parseStart(one(sp, "start"))
   const before = readBefore(sp)
-  const state = carry(mode, before)
+  const state = carry(track, before)
   const c = getContract("demo-t2d-high-fhir")!
   const t = getTemplate()
 
   return (
-    <FlowFrame step={1} state={{ ...state, start }} mode={mode} title={stepHeadings.start}>
+    <FlowFrame step={1} state={{ ...state, start }} track={track} title={stepHeadings.start}>
       <div className="grid gap-2 rounded-[24px] border border-[#ece7e2] p-2 sm:grid-cols-3 sm:gap-3 sm:p-3">
         {(Object.keys(starts) as Start[]).map((s) => {
           const selected = s === start
           return (
             <Link
               key={s}
-              href={`${flowHref("/app/new/start", { side: mode.side, goal: mode.goal, start: s })}${s === "blank" ? "" : "#today"}`}
+              href={`${flowHref("/app/new/start", { track, start: s })}${s === "blank" ? "" : "#today"}`}
               aria-current={selected ? "true" : undefined}
               className={`flex min-h-[120px] flex-col justify-between gap-4 rounded-[18px] p-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f1a17] ${
                 selected ? "bg-white ring-1 ring-[#1f1a17]" : "bg-[#f5f1ed] hover:bg-white"
@@ -66,14 +66,13 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
             <p className="mt-3 text-[12px] text-[#766d67]">{flowCopy.exampleCaption}</p>
           </section>
           <FlowNav
-            back={<Link href={flowHref("/app/new", { side: mode.side, goal: mode.goal })} className={btnQuiet}>{flowCopy.back}</Link>}
-            next={<Link href={flowHref("/app/new/result", { side: mode.side, goal: mode.goal })} className={btnInk}>{flowCopy.next}</Link>}
+            back={<Link href={flowHref("/app/new", { track })} className={btnQuiet}>{flowCopy.back}</Link>}
+            next={<Link href={flowHref("/app/new/result", { track })} className={btnInk}>{flowCopy.next}</Link>}
           />
         </>
       ) : (
         <form id="today" action="/app/new/result" method="get" className="mt-8 scroll-mt-32">
-          <input type="hidden" name="side" value={mode.side} />
-          <input type="hidden" name="goal" value={mode.goal} />
+          <input type="hidden" name="track" value={track} />
           <input type="hidden" name="start" value={start} />
           <h2 className="text-[17px] font-medium">{beforeForm.heading}</h2>
           <div className="mt-4 grid gap-5 md:grid-cols-2">
@@ -87,8 +86,8 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
                 <input name="b_for" defaultValue={before?.forWhat} placeholder={beforeForm.forWhatHint} maxLength={120} className={field} />
               </label>
               <label className="block text-[14px] text-[#1f1a17]">
-                {beforeForm.toWhom[mode.side]}
-                <input name="b_to" defaultValue={before?.toWhom} placeholder={beforeForm.toWhomHint[mode.side]} maxLength={120} className={field} />
+                {beforeForm.between}
+                <input name="b_between" defaultValue={before?.between} placeholder={beforeForm.betweenHint} maxLength={120} className={field} />
               </label>
             </div>
             <div className="md:pt-6">
@@ -96,7 +95,7 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
             </div>
           </div>
           <FlowNav
-            back={<Link href={flowHref("/app/new", { side: mode.side, goal: mode.goal })} className={btnQuiet}>{flowCopy.back}</Link>}
+            back={<Link href={flowHref("/app/new", { track })} className={btnQuiet}>{flowCopy.back}</Link>}
             next={<button type="submit" className={btnInk}>{beforeForm.submit}</button>}
           />
         </form>

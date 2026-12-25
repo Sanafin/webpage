@@ -8,16 +8,16 @@ import { Pill, StatusPill } from "@/components/app/status-pill"
 import { FundsBars } from "@/components/app/funds-bars"
 import { fmtDateTime, th } from "@/components/app/format"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { readMode, type SP } from "@/lib/app/mode-server"
+import { readTrack, type SP } from "@/lib/app/mode-server"
 import { ModeLine } from "@/components/app/flow/mode-line"
 import { Chooser } from "@/components/app/flow/chooser"
 
 export default async function OverviewPage({ searchParams }: { searchParams: Promise<SP> }) {
   await requireSession()
-  // A visitor who has not chosen a side yet starts with the chooser. Once a side and
-  // goal are chosen, Home shows the contracts in the workspace.
-  const mode = await readMode(await searchParams)
-  if (!mode) return <Chooser side={null} mode={null} />
+  // A visitor who has not started a proposal yet starts with the chooser. Once a
+  // track is chosen, Home shows the contracts in the workspace.
+  const track = await readTrack(await searchParams)
+  if (!track) return <Chooser track={null} />
   const contracts = await listContracts()
   const settled = contracts.filter((c) => c.settlement)
   const committed = contracts.reduce((a, c) => a + c.committedChf, 0)
@@ -31,7 +31,7 @@ export default async function OverviewPage({ searchParams }: { searchParams: Pro
 
   return (
     <>
-      <ModeLine mode={mode} className="-mt-3 mb-2" />
+      <ModeLine track={track} className="-mt-3 mb-2" />
       <PageHeader
         title="Home"
         action={

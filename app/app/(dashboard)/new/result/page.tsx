@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { requireSession } from "@/lib/app-auth"
-import { flowCopy, flowHref, modes, ruleWords } from "@/lib/app/modes"
-import { carry, readBefore, readMode, type SP } from "@/lib/app/mode-server"
+import { flowCopy, flowHref, ruleWords, stepHeadings, tracks } from "@/lib/app/modes"
+import { carry, readBefore, readTrack, type SP } from "@/lib/app/mode-server"
 import { getContract, getRules, getTemplate, shortHash } from "@/lib/demo/data"
 import { FlowFrame, FlowNav, btnInk, btnQuiet } from "@/components/app/flow/flow-frame"
 import { BeforeAfter } from "@/components/app/flow/before-after"
@@ -15,18 +15,18 @@ const metric: Record<string, string> = { hba1cChange: "hba1c_change", tir: "cgm_
 export default async function ResultPage({ searchParams }: { searchParams: Promise<SP> }) {
   await requireSession()
   const sp = await searchParams
-  const mode = await readMode(sp)
-  if (!mode) redirect("/app/new")
+  const track = await readTrack(sp)
+  if (!track) redirect("/app/new")
   const before = readBefore(sp)
-  const state = carry(mode, before)
-  const copy = modes[mode.side][mode.goal]
+  const state = carry(track, before)
+  const copy = tracks[track]
   const c = getContract("demo-t2d-high-fhir")!
   const t = getTemplate()
   const rules = getRules()
 
   return (
-    <FlowFrame step={2} state={state} mode={mode} title={copy.resultHeading} lead={copy.resultLead}>
-      {before && <BeforeAfter before={before} contract={c} mode={mode} />}
+    <FlowFrame step={2} state={state} track={track} title={stepHeadings.result} lead={copy.resultLead}>
+      {before && <BeforeAfter before={before} contract={c} />}
 
       <ol className="divide-y divide-[#ece7e2] border-y border-[#ece7e2]">
         {rules.map((r, i) => (

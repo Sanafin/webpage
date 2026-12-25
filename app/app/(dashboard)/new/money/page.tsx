@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { requireSession } from "@/lib/app-auth"
-import { engineTerms, flowCopy, flowHref, isBuyer, modes, stepHeadings } from "@/lib/app/modes"
-import { carry, readBefore, readMode, type SP } from "@/lib/app/mode-server"
+import { engineTerms, flowCopy, flowHref, stepHeadings, tracks } from "@/lib/app/modes"
+import { carry, readBefore, readTrack, type SP } from "@/lib/app/mode-server"
 import { chf, getContract } from "@/lib/demo/data"
 import { FlowFrame, FlowNav, btnInk, btnQuiet } from "@/components/app/flow/flow-frame"
 import { BeforeAfter } from "@/components/app/flow/before-after"
@@ -14,20 +14,18 @@ export const metadata: Metadata = { title: "The money" }
 export default async function MoneyPage({ searchParams }: { searchParams: Promise<SP> }) {
   await requireSession()
   const sp = await searchParams
-  const mode = await readMode(sp)
-  if (!mode) redirect("/app/new")
+  const track = await readTrack(sp)
+  if (!track) redirect("/app/new")
   const before = readBefore(sp)
-  const state = carry(mode, before)
-  const copy = modes[mode.side][mode.goal]
+  const state = carry(track, before)
+  const copy = tracks[track]
   const met = getContract("demo-t2d-high-fhir")!
   const short = getContract("demo-t2d-high-csv")!
-  const buyer = isBuyer(mode)
   const base = Math.round(met.baseShare * 100)
   const pool = met.payout?.bonusPoolChf
   const fixed = met.payout?.fixedBaseChf
 
-  // Buyers read what comes back first; sellers read what is released first.
-  const bars = buyer ? [short, met] : [met, short]
+  const bars = [met, short]
   const labels = {
     [met.id]: `Results met · score ${met.scores?.composite} of 100`,
     [short.id]: `Results fall short · score ${short.scores?.composite} of 100`,
@@ -41,16 +39,14 @@ export default async function MoneyPage({ searchParams }: { searchParams: Promis
   ]
 
   return (
-    <FlowFrame step={3} state={state} mode={mode} title={stepHeadings.money} lead={copy.moneyLead}>
-      {before && <BeforeAfter before={before} contract={met} mode={mode} />}
+    <FlowFrame step={3} state={state} track={track} title={stepHeadings.money} lead={copy.moneyLead}>
+      {before && <BeforeAfter before={before} contract={met} />}
 
       <section aria-label="Where the money goes" className="rounded-[24px] border border-[#ece7e2] bg-white p-5 sm:p-6">
-        <h2 className="mb-5 text-[16px] font-medium">{copy.moneyFirst}</h2>
+        <h2 className="mb-5 text-[16px] font-medium">Where the money goes</h2>
         <FundsBars contracts={bars} labels={labels} />
         <p className="mt-4 text-[13px] text-[#6f6660]">
-          {buyer
-            ? `Score below ${met.cutoff}: all ${chf(short.settlement?.returnedToPayerChf ?? 0)} comes back to you.`
-            : `Score of ${met.cutoff} or more: ${chf(met.settlement?.payeeAmountChf ?? 0)} is released to you.`}
+          Score of {met.cutoff} or more: {chf(met.settlement?.payeeAmountChf ?? 0)} goes to the {copy.seller}. Score below {met.cutoff}: all {chf(short.settlement?.returnedToPayerChf ?? 0)} goes back to the insurer.
         </p>
       </section>
 
