@@ -268,7 +268,7 @@ export function TwoSidesDiagram() {
           </ol>
         </div>
 
-        <p className="mt-6 text-center text-[12px] text-white/45">Example figures. Photo for illustration, posed by models.</p>
+        <p className="mt-6 text-center text-[12px] text-white/45">Example figures. Background image is AI-generated.</p>
       </div>
     </div>
   )
