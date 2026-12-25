@@ -5,9 +5,15 @@ import { Reveal } from "@/components/reveal"
 import { site } from "@/lib/site"
 import wasuProfile from "@/components/ui/profiles/wasu_profile.webp"
 
-// A face and a voice right after the mechanism (Maze / HubSpot pattern): the CEO's portrait
-// beside his own line from the deck. A plain plate, so the linen still stays the closing
-// band's alone. The whole block pulls up into place as it scrolls into view.
+// A face and the mission right after the pilot ask: the CEO's portrait beside what Sanafin
+// is for and what it expects to achieve, by when. Every line repeats a fact already on the
+// page; the first milestone is the 2027 pilot. A plain plate; the block pulls up into place.
+
+const milestones = [
+  { when: "2027", what: "The first outcome contracts in Swiss metabolic health: an insurer, a clinic, an independent check." },
+  { when: "Next", what: "Every chronic condition where a result can be measured and paid for." },
+  { when: "Then", what: "Every health system. The same contract, four fields, any currency." },
+] as const
 export function FounderNote() {
   return (
     <section id="founders" aria-labelledby="founder-note-title" className="relative !py-0">
@@ -24,15 +30,26 @@ export function FounderNote() {
               />
             </div>
             <div className="max-w-2xl md:py-6">
-              <blockquote>
-                <p id="founder-note-title" className="font-display text-2xl leading-snug text-balance text-[#1f1a17] sm:text-3xl md:text-[2.2rem] md:leading-[1.2]">
-                  “Everyone has seen the demo that always says yes. We built the one that can say no.”
-                </p>
-                <footer className="mt-7 text-[15px] leading-relaxed text-[#6f6660]">
-                  <span className="block font-medium text-[#1f1a17]">{site.ceo.name}</span>
-                  {site.ceo.title} · PhD in healthcare financing, ETH Zurich
-                </footer>
-              </blockquote>
+              <p className="text-[13px] text-[#6f6660]">Our mission</p>
+              <h2 id="founder-note-title" className="mt-3 font-display text-2xl leading-snug text-balance text-[#1f1a17] sm:text-3xl md:text-[2.2rem] md:leading-[1.2]">
+                Every franc of care paid for the result it brings.
+              </h2>
+              <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-[#6f6660]">
+                Care is paid for what is done. We write the contracts that pay for what works: a result both sides agree
+                on, checked by an independent party, paid when it is reached.
+              </p>
+              <ul className="mt-7 max-w-xl divide-y divide-[#e6dfd8] border-y border-[#e6dfd8]">
+                {milestones.map((m) => (
+                  <li key={m.when} className="grid gap-1 py-3 sm:grid-cols-[72px_1fr] sm:gap-6">
+                    <span className="text-[15px] text-[#1f1a17]">{m.when}</span>
+                    <span className="text-[15px] leading-snug text-[#6f6660]">{m.what}</span>
+                  </li>
+                ))}
+              </ul>
+              <footer className="mt-7 text-[15px] leading-relaxed text-[#6f6660]">
+                <span className="block font-medium text-[#1f1a17]">{site.ceo.name}</span>
+                {site.ceo.title} · PhD in healthcare financing, ETH Zurich
+              </footer>
               <Link
                 href="#team"
                 className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-[15px] text-[#1f1a17] underline decoration-[#d9d1ca] underline-offset-4 hover:decoration-[#1f1a17]"
