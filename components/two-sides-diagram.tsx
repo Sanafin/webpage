@@ -4,7 +4,6 @@ import { useEffect, useState } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { DrawPath, EASE } from "@/components/fx"
 import { example } from "@/lib/examples"
-import { media } from "@/lib/media"
 import { pairs, sideLabel, type PathwayType } from "@/lib/traction"
 
 // The two-sided contract as one picture, on the page's one dark technical panel. Buyer on the
@@ -27,8 +26,8 @@ const examples: Record<PathwayType, { buyer: string; seller: string }> = {
 }
 
 const centre: Record<PathwayType, string> = {
-  reimbursed: "Reimbursed today · yes",
-  new: "Reimbursed today · not yet",
+  reimbursed: "Already reimbursed",
+  new: "Not reimbursed yet",
 }
 
 const CYCLE_MS = 5600
@@ -79,7 +78,7 @@ function BuyerNode({ pair, className = "" }: { pair: (typeof pairs)[number]; cla
       </Swap>
       <p className="mt-2 text-[12px] text-white/55">{examples[pair.id].buyer}</p>
       <div className="mt-4 flex items-baseline justify-between border-t border-white/10 pt-3">
-        <span className="text-[11px] text-white/50">Budget, with custodian</span>
+        <span className="text-[11px] text-white/50">Budget</span>
         <span className="font-mono text-[14px] tabular-nums text-[#ffb08a]">{example.committed}</span>
       </div>
     </div>
@@ -96,7 +95,7 @@ function SellerNode({ pair, className = "" }: { pair: (typeof pairs)[number]; cl
       <p className="mt-2 text-[12px] text-white/55">{examples[pair.id].seller}</p>
       <div className="mt-4 flex items-end justify-between gap-3 border-t border-white/10 pt-3">
         <div>
-          <p className="text-[11px] text-white/50">HbA1c, 6 months</p>
+          <p className="text-[11px] text-white/50">Blood sugar, 6 months</p>
           <p className="font-mono text-[14px] tabular-nums text-[#5eead4]">{example.delta}</p>
         </div>
         <svg viewBox="0 0 120 40" className="h-8 w-24 overflow-visible" aria-hidden="true">
@@ -109,7 +108,7 @@ function SellerNode({ pair, className = "" }: { pair: (typeof pairs)[number]; cl
 
 function Contract({ pair, className = "" }: { pair: (typeof pairs)[number]; className?: string }) {
   const rows = [
-    ["Result", example.threshold.value],
+    ["Result", "Blood sugar down"],
     ["Check", "Independent"],
     ["Price", example.committed],
   ]
@@ -134,7 +133,7 @@ function Contract({ pair, className = "" }: { pair: (typeof pairs)[number]; clas
             <DrawPath d="M4.5 8.5l2.5 2.5 4.5-5" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" delay={1 + i * 0.3} duration={0.5} />
           </svg>
         ))}
-        Signed by both sides
+        Both signed
       </div>
     </div>
   )
@@ -167,15 +166,10 @@ export function TwoSidesDiagram() {
 
   return (
     <div className="relative overflow-hidden rounded-[32px] bg-[#1f1a17] text-white" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      {/* The brand film behind the picture: two marbles and a brass threshold on linen */}
-      {reduce ? (
-        <img src={media.filmPoster} alt="" className="absolute inset-0 h-full w-full object-cover opacity-50" />
-      ) : (
-        <video className="absolute inset-0 h-full w-full object-cover opacity-50" src={media.film} poster={media.filmPoster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
-      )}
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(31,26,23,0.92)_0%,rgba(31,26,23,0.78)_45%,rgba(31,26,23,0.94)_100%)]" aria-hidden="true" />
-      <div className="absolute inset-0 opacity-60 [background-image:radial-gradient(rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:20px_20px]" aria-hidden="true" />
-      <div className="pointer-events-none absolute left-[18%] top-[15%] h-[55%] w-[30%] rounded-full bg-[#14b8a6]/20 blur-[110px]" aria-hidden="true" />
+      {/* A real scene behind the picture: a nurse and a patient reading results together */}
+      <img src="/media/two-sides-clinic.webp" alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_30%]" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(31,26,23,0.72)_0%,rgba(31,26,23,0.62)_45%,rgba(31,26,23,0.9)_100%)]" aria-hidden="true" />
+            <div className="pointer-events-none absolute left-[18%] top-[15%] h-[55%] w-[30%] rounded-full bg-[#14b8a6]/20 blur-[110px]" aria-hidden="true" />
       <div className="pointer-events-none absolute right-[18%] top-[35%] h-[55%] w-[30%] rounded-full bg-[#f15d22]/25 blur-[110px]" aria-hidden="true" />
 
       <div className="relative px-4 py-8 sm:px-8 sm:py-10 md:px-12">
@@ -230,18 +224,18 @@ export function TwoSidesDiagram() {
             <DrawPath d={BOTTOM} fill="none" stroke="url(#arc-orange)" strokeWidth="3" strokeLinecap="round" delay={0.4} />
             {!reduce && (
               <>
-                <Capsule path={TOP_REV} begin="0s" color="#5eead4" text={`${example.delta} · verified`} width={168} />
-                <Capsule path={BOTTOM} begin="2.1s" color="#ffb08a" text={`${example.milestones[0].amount} · released`} width={190} />
+                <Capsule path={TOP_REV} begin="0s" color="#5eead4" text="Result ✓" width={96} />
+                <Capsule path={BOTTOM} begin="2.1s" color="#ffb08a" text={example.milestones[0].amount} width={120} />
               </>
             )}
           </svg>
 
           {/* Flow labels */}
           <p className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[13px] text-[#5eead4]" style={{ top: "-1%" }}>
-            ← Health outcome, checked by an independent party
+            ← Proven result
           </p>
           <p className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[13px] text-[#ffb08a]" style={{ top: "95%" }}>
-            Payment, released when the result is reached →
+            Payment, once the result is in →
           </p>
 
           {/* Nodes */}
@@ -259,14 +253,14 @@ export function TwoSidesDiagram() {
             </li>
             <li className="flex items-center gap-2 text-[13px] text-[#ffb08a]">
               <span className="h-2.5 w-2.5 rounded-full bg-[#f15d22] shadow-[0_0_14px_#f15d22]" aria-hidden="true" />
-              Payment ↓ when the result is reached
+              Payment ↓ once the result is in
             </li>
             <li>
               <Contract pair={pair} />
             </li>
             <li className="flex items-center gap-2 text-[13px] text-[#5eead4]">
               <span className="h-2.5 w-2.5 rounded-full bg-[#14b8a6] shadow-[0_0_14px_#14b8a6]" aria-hidden="true" />
-              Health outcome ↑ independently checked
+              Proven result ↑
             </li>
             <li>
               <SellerNode pair={pair} />
@@ -274,7 +268,7 @@ export function TwoSidesDiagram() {
           </ol>
         </div>
 
-        <p className="mt-6 text-center text-[12px] text-white/45">Example figures from a synthetic pilot, not an offer.</p>
+        <p className="mt-6 text-center text-[12px] text-white/45">Example figures. Photo for illustration, posed by models.</p>
       </div>
     </div>
   )
