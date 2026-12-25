@@ -31,7 +31,7 @@ export function Hero() {
           </h1>
 
           <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[#6f6660] mb-8">
-            You and the other side agree a result, a check and a price. We write the contract and run the check.
+            You and the other side agree a result, a check and a price. We write the contract and arrange the independent check.
           </p>
 
           <div className="flex flex-col items-center">
