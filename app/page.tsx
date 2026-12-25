@@ -7,6 +7,7 @@ import { ProblemSection } from "@/components/problem-section"
 import { TwoSides } from "@/components/two-sides"
 import { Implication } from "@/components/implication"
 import { HowItWorks } from "@/components/how-it-works"
+import { PilotOffer } from "@/components/pilot-offer"
 import { FounderNote } from "@/components/founder-note"
 import { AnywhereSection } from "@/components/anywhere-section"
 import { TeamSection } from "@/components/team-section"
@@ -31,6 +32,7 @@ export default function Home() {
           <Implication />
           <TwoSides />
           <HowItWorks />
+          <PilotOffer />
           <FounderNote />
           <AnywhereSection />
           <Recognition />

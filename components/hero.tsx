@@ -32,7 +32,7 @@ export function Hero() {
 
           <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[#6f6660] mb-8">
             Insurers and care providers agree a result, a check and a price. Sanafin writes the contract and runs the
-            check. For care reimbursed today, and for care not yet reimbursed.
+            check.
           </p>
 
           <div className="flex flex-col items-center">
@@ -41,7 +41,7 @@ export function Hero() {
 
           <p data-proof-row className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[13px] text-[#6f6660]">
             <Link href="/pilot" className="whitespace-nowrap underline decoration-[#d9d1ca] underline-offset-4 hover:text-[#1f1a17]">
-              Looking for Swiss health insurers for our 2027 pilot
+              First 2027 pilots funded. Looking for Swiss insurers and clinics
             </Link>
             <span aria-hidden="true">·</span>
             <Link href="#traction" className="whitespace-nowrap underline decoration-[#d9d1ca] underline-offset-4 hover:text-[#1f1a17]">
