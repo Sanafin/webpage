@@ -9,11 +9,11 @@ export function StatTile({ label, value, meta, tone = "ink" }: { label: string; 
 }
 
 // Definition list in the ledger style: muted label, mono value.
-export function KV({ rows, className = "" }: { rows: Array<[string, React.ReactNode]>; className?: string }) {
+export function KV({ rows, className = "" }: { rows: Array<[React.ReactNode, React.ReactNode]>; className?: string }) {
   return (
     <dl className={`grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-2 text-[13px] ${className}`}>
-      {rows.map(([k, v]) => (
-        <div key={k} className="contents">
+      {rows.map(([k, v], i) => (
+        <div key={i} className="contents">
           <dt className="text-[#766d67]">{k}</dt>
           <dd className="text-right font-mono tabular-nums text-[#1f1a17]">{v}</dd>
         </div>

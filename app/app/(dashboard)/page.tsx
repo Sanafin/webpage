@@ -8,9 +8,16 @@ import { Pill, StatusPill } from "@/components/app/status-pill"
 import { FundsBars } from "@/components/app/funds-bars"
 import { fmtDateTime, th } from "@/components/app/format"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { readMode, type SP } from "@/lib/app/mode-server"
+import { ModeLine } from "@/components/app/flow/mode-line"
+import { Chooser } from "@/components/app/flow/chooser"
 
-export default async function OverviewPage() {
+export default async function OverviewPage({ searchParams }: { searchParams: Promise<SP> }) {
   await requireSession()
+  // A visitor who has not chosen a side yet starts with the chooser. Once a side and
+  // goal are chosen, Home shows the contracts in the workspace.
+  const mode = await readMode(await searchParams)
+  if (!mode) return <Chooser side={null} mode={null} />
   const contracts = await listContracts()
   const settled = contracts.filter((c) => c.settlement)
   const committed = contracts.reduce((a, c) => a + c.committedChf, 0)
@@ -24,12 +31,20 @@ export default async function OverviewPage() {
 
   return (
     <>
-      <PageHeader title="Home" lead="Four outcome contracts on synthetic cohorts. Two have been scored and settled; two have finished their episode and wait for verification." />
+      <ModeLine mode={mode} className="-mt-3 mb-2" />
+      <PageHeader
+        title="Home"
+        action={
+          <Link href="/app/new" className="inline-flex min-h-11 items-center rounded-full bg-[#1f1a17] px-5 text-[13.5px] font-medium text-white hover:bg-black">
+            New proposal
+          </Link>
+        }
+        lead="Four outcome contracts on synthetic cohorts. Two have been scored and settled; two have finished their episode and wait for verification." />
 
       <section aria-label="Totals" className="grid gap-3 sm:grid-cols-3">
         <StatTile label="Committed" value={chf(committed)} meta={`${contracts.length} contracts · held by custody partner until verified`} />
         <StatTile label="Released on verified outcomes" value={chf(released)} meta={`${settled.filter((c) => c.settlement?.action === "released").length} settlement released`} tone="teal" />
-        <StatTile label="Returned to payer" value={chf(returned)} meta={`across ${settled.length} settlements · unearned shares included`} />
+        <StatTile label="Returned to the insurer" value={chf(returned)} meta={`across ${settled.length} settlements · unearned shares included`} />
       </section>
 
       <section className="mt-8 grid gap-6 lg:grid-cols-[1.3fr_1fr] [&>*]:min-w-0">
@@ -57,7 +72,7 @@ export default async function OverviewPage() {
                   <div className="min-w-0">
                     <p className="truncate text-[13px] font-medium">{c.name}</p>
                     <p className="truncate text-[12px] text-[#766d67]">
-                      {c.cohortSize} patients · {c.scores ? `composite ${c.scores.composite}` : `month ${c.monthsElapsed ?? 0} of ${6}`}
+                      {c.cohortSize} patients · {c.scores ? `score ${c.scores.composite} of 100` : `month ${c.monthsElapsed ?? 0} of ${6}`}
                     </p>
                   </div>
                   <StatusPill status={c.status} />

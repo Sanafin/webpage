@@ -19,9 +19,9 @@ export default async function ContractsPage() {
         title="Contracts"
         lead="Each row is one cohort under one set of thresholds. The verdict and the money follow from the rules fixed before enrolment."
         action={
-          <span className="inline-flex cursor-not-allowed items-center rounded-full border border-[#e6dfd8] px-4 py-2 text-[13px] text-[#766d67]" aria-disabled="true" title="Not available in the preview">
-            New contract
-          </span>
+          <Link href="/app/new" className="inline-flex min-h-11 items-center rounded-full bg-[#1f1a17] px-5 text-[13.5px] font-medium text-white hover:bg-black">
+            New proposal
+          </Link>
         }
       />
       <div className="overflow-hidden rounded-[24px] border border-[#ece7e2] bg-white">
@@ -32,7 +32,7 @@ export default async function ContractsPage() {
               <TableHead className={`${th}`}>Cohort</TableHead>
               <TableHead className={`text-right ${th}`}>Committed</TableHead>
               <TableHead className={`${th}`}>Status</TableHead>
-              <TableHead className={`text-right ${th}`}>Composite</TableHead>
+              <TableHead className={`text-right ${th}`}>Score</TableHead>
               <TableHead className={`pr-5 text-right ${th}`}>Last event</TableHead>
             </TableRow>
           </TableHeader>
