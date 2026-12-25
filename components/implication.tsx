@@ -7,15 +7,15 @@ import { Words } from "@/components/fx"
 const costs = [
   {
     who: "Insurers and public payers",
-    text: "Pay full price for care that does not work. Premiums keep rising.",
+    text: "You pay full price for care that does not work. Your premiums keep rising.",
   },
   {
     who: "Clinics, digital health, medtech, pharma",
-    text: "Better care earns nothing more. New products wait years for reimbursement.",
+    text: "Your better care earns nothing more. Your new product waits years for reimbursement.",
   },
   {
     who: "Patients",
-    text: "Get the care that is paid for, not the care that works.",
+    text: "They get the care that is paid for, not the care that works.",
   },
 ] as const
 
@@ -26,7 +26,7 @@ export function Implication() {
         <Reveal className="max-w-3xl">
           <p className="mb-4 text-[13px] text-[#6f6660]">What it costs</p>
           <h2 id="implication-title" className="font-display text-4xl sm:text-5xl leading-[1.04] text-[#1f1a17]">
-            <Words text="Money can't tell valuable care from merely billable care." />
+            <Words text="Money can't tell care that works from care that bills." />
           </h2>
         </Reveal>
         <div className="mt-12 grid items-center gap-10 md:grid-cols-[1fr_1.1fr] md:gap-14">
