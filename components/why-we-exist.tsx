@@ -2,7 +2,7 @@ import { Fn } from "@/components/fn"
 import { DotGrid } from "@/components/dot-grid"
 import { Parallax, ScrubWords, Settle } from "@/components/fx"
 
-// Why we exist, lifted from the deck: one patient, one number, one sentence. The only
+// SPIN, step two: the problem. Why we exist, lifted from the deck: one patient, one number, one sentence. The only
 // dark band on the page. The 100-dot grid is the artefact: 46 teal, 54 muted, read
 // left to right, so the figure is seen before it is read. The band settles into place
 // with the scroll, and the teal line lights up word by word as it is scrolled past.
@@ -28,7 +28,7 @@ export function WhyWeExist() {
 
           <div className="relative grid gap-12 px-6 py-14 md:grid-cols-[1.15fr_1fr] md:items-center md:px-14 md:py-20 lg:gap-20">
             <div className="max-w-xl">
-              <p className="mb-5 text-[13px] text-white/55">Why we exist</p>
+              <p className="mb-5 text-[13px] text-white/55">The problem</p>
               <h2 id="why-title" className="font-display text-[1.9rem] leading-[1.12] sm:text-[2.4rem] md:text-[2.7rem]">
                 <span className="text-[#5eead4]">46</span> of 100 people beat type 2 diabetes with diet. Insurance still pays for
                 pills, not for health.

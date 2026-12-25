@@ -27,12 +27,12 @@ export function Hero() {
       <div className="relative max-w-7xl mx-auto px-6">
         <HeroCopy className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <h1 className="font-display text-[2.6rem] leading-[1.04] sm:text-[3.6rem] lg:text-[4.3rem] text-[#1f1a17] mb-6">
-            Pay for health outcomes.
+            Contracts that pay for health outcomes.
           </h1>
 
           <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[#6f6660] mb-8">
-            Built for health insurers. You and the clinic agree what a result is and how it is paid. An
-            independent check confirms the result. Then the money moves.
+            Insurers and care providers agree a result, a check and a price. Sanafin writes the contract and runs the
+            check. For care that is reimbursed today, and for new care that is not yet.
           </p>
 
           <div className="flex flex-col items-center">
