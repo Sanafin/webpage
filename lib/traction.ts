@@ -30,7 +30,11 @@ export type Loi = {
   partnerType: string
   name?: string
   named?: boolean
-  kind: "hospital" | "digital-health" | "university" | "provider"
+  kind: "insurer" | "hospital" | "digital-health" | "university" | "provider"
+  // Which side of the contract this partner sits on
+  side: "buyer" | "seller"
+  // False for partners on board without a signed letter; they stay out of the LOI count
+  loi?: boolean
   country: string
   focus: string
   signed?: string // "Jun 2026"
@@ -126,14 +130,27 @@ export const backers: Backer[] = [
   },
 ]
 
-// Signed letters of intent, anonymised on purpose: partners are described by type,
-// never by name or logo, unless they have agreed to be named publicly.
+// Design partners on the shared pathway, anonymised on purpose: partners are described by
+// type, never by name or logo, unless they have agreed to be named publicly. Buyers first,
+// then sellers, so the list mirrors the two sides of the contract.
 export const lois: Loi[] = [
+  {
+    partnerType: "Swiss health insurers",
+    named: false,
+    kind: "insurer",
+    side: "buyer",
+    loi: false,
+    country: "Switzerland",
+    focus: "2027 pilot",
+    status: "On board",
+    stage: 1,
+  },
   {
     partnerType: "Swiss cantonal hospital",
     name: "HOCH Ostschweiz",
     named: false,
     kind: "hospital",
+    side: "seller",
     country: "Switzerland",
     focus: "Diabetes care",
     signed: "Jun 2026",
@@ -145,6 +162,7 @@ export const lois: Loi[] = [
     name: "Elysia Solutions GmbH",
     named: false,
     kind: "digital-health",
+    side: "seller",
     country: "Switzerland",
     focus: "Pilot partner",
     status: "Active",
@@ -154,6 +172,7 @@ export const lois: Loi[] = [
     partnerType: "University longevity medicine centre",
     named: false,
     kind: "university",
+    side: "seller",
     country: "Switzerland",
     focus: "Validation",
     status: "Scoping",
@@ -163,12 +182,18 @@ export const lois: Loi[] = [
     partnerType: "Preventive health provider",
     named: false,
     kind: "provider",
+    side: "seller",
     country: "Switzerland",
     focus: "Validation",
     status: "Scoping",
     stage: 1,
   },
 ]
+
+// Only partners with a signed letter count towards the proof line in the hero.
+export const signedLois = lois.filter((l) => l.loi !== false)
+
+export const sideLabel: Record<Loi["side"], string> = { buyer: "Pays for care", seller: "Delivers care" }
 
 export const pathway = ["Letter of intent", "Proof of concept", "Implementation", "Scale"] as const
 

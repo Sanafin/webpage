@@ -6,7 +6,7 @@ import { HeroCopy, HeroStage } from "@/components/hero-stage"
 import { MomentStrip } from "@/components/moment-strip"
 import { ScreenFrame } from "@/components/screen-frame"
 import { media } from "@/lib/media"
-import { backers, lois } from "@/lib/traction"
+import { backers, signedLois } from "@/lib/traction"
 import { studio } from "@/lib/site"
 
 const studioCaption = "Outcome Studio, live at studio.sanafin.tech. Product screenshot with synthetic test data."
@@ -45,7 +45,7 @@ export function Hero() {
             </Link>
             <span aria-hidden="true">·</span>
             <Link href="#traction" className="whitespace-nowrap underline decoration-[#d9d1ca] underline-offset-4 hover:text-[#1f1a17]">
-              {lois.length} signed letters of intent
+              {signedLois.length} signed letters of intent
             </Link>
           </p>
         </HeroCopy>

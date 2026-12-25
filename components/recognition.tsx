@@ -2,15 +2,16 @@ import { ArrowUpRight } from "lucide-react"
 import { Reveal } from "@/components/reveal"
 import { Grow, Words } from "@/components/fx"
 import { publications } from "@/lib/research"
-import { lois, loiLabel, pathway } from "@/lib/traction"
+import { lois, loiLabel, pathway, sideLabel } from "@/lib/traction"
 
 // The three metabolic-health papers the template is built on, newest first.
 const metabolicResearch = publications.filter((p) => /diabet/i.test(p.title))
 
 // Design partners on one shared pathway, letter of intent → proof of concept →
 // implementation → scale. Each row is a track showing how far that partnership has
-// come, and each track draws itself in stage by stage on first view. Names stay
-// anonymised under NDA; recognition is one quiet logo row.
+// come, and each track draws itself in stage by stage on first view. Both sides of the
+// contract are on the list, the insurers who pay and the clinics, ventures and programmes
+// who deliver, each row saying which. Names stay anonymised under NDA.
 export function Recognition() {
   const n = pathway.length
   return (
@@ -23,7 +24,7 @@ export function Recognition() {
             </h2>
           </div>
           <p className="max-w-md text-base sm:text-lg leading-relaxed text-[#6f6660] lg:pb-2">
-            Swiss reimbursement is among Europe&apos;s strictest, so we started here. Clinics are signed and the pilot is funded. What is missing is the insurer.
+            Swiss reimbursement is among Europe&apos;s strictest, so we started here. Clinics are signed, the first insurers are on board and the pilot is funded. Both sides of the contract are at the table.
           </p>
         </Reveal>
 
@@ -46,7 +47,7 @@ export function Recognition() {
               <div>
                 <p className="text-lg sm:text-xl text-[#1f1a17]">{loiLabel(loi)}</p>
                 <p className="mt-1 text-[13px] text-[#6f6660]">
-                  {loi.focus}
+                  {sideLabel[loi.side]} · {loi.focus}
                   {loi.signed ? ` · signed ${loi.signed}` : ""}
                 </p>
               </div>
@@ -103,7 +104,7 @@ export function Recognition() {
             </Reveal>
           ))}
         </ul>
-        <p className="mt-2 text-[12px] text-[#6f6660]">Partner names withheld by agreement · letters shared with investors under NDA</p>
+        <p className="mt-2 text-[12px] text-[#6f6660]">Partner names withheld by agreement · letters of intent shared with investors under NDA</p>
 
         <div className="mt-14 grid gap-6 border-t border-[#ece7e2] pt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)] lg:gap-10">
           <p className="text-[13px] text-[#6f6660]">Research · ETH Zurich and HSG</p>
