@@ -25,6 +25,34 @@ export type Backer = {
   logoClass?: string
 }
 
+// Two pathway types, each with a buyer and a seller side: care that is reimbursed today
+// and care that is not yet. The timeline groups partners by pathway type so both sides
+// are visible within each.
+export type PathwayType = "reimbursed" | "new"
+
+export type Pair = {
+  id: PathwayType
+  label: string
+  // What each side comes for, one short line each
+  buyerGoal: string
+  sellerGoal: string
+}
+
+export const pairs: Pair[] = [
+  {
+    id: "reimbursed",
+    label: "Care reimbursed today",
+    buyerGoal: "Pay for results in care you already pay for.",
+    sellerGoal: "Get rewarded for the outcomes you deliver.",
+  },
+  {
+    id: "new",
+    label: "Care not yet reimbursed",
+    buyerGoal: "Try something new without carrying the risk.",
+    sellerGoal: "Reach the market with a new product, paid when it works.",
+  },
+]
+
 export type Loi = {
   // Partner described by type. Set `named` to true only with written permission.
   partnerType: string
@@ -33,6 +61,8 @@ export type Loi = {
   kind: "insurer" | "hospital" | "digital-health" | "university" | "provider"
   // Which side of the contract this partner sits on
   side: "buyer" | "seller"
+  // Whether the care in this partnership is reimbursed today or not yet
+  pathwayType: PathwayType
   // False for partners on board without a signed letter; they stay out of the LOI count
   loi?: boolean
   country: string
@@ -138,6 +168,7 @@ export const lois: Loi[] = [
     partnerType: "Swiss, German and Austrian health insurers",
     named: false,
     kind: "insurer",
+    pathwayType: "new",
     side: "buyer",
     loi: false,
     country: "Switzerland, Germany and Austria",
@@ -150,6 +181,7 @@ export const lois: Loi[] = [
     name: "HOCH Ostschweiz",
     named: false,
     kind: "hospital",
+    pathwayType: "reimbursed",
     side: "seller",
     country: "Switzerland",
     focus: "Diabetes care",
@@ -162,6 +194,7 @@ export const lois: Loi[] = [
     name: "Elysia Solutions GmbH",
     named: false,
     kind: "digital-health",
+    pathwayType: "new",
     side: "seller",
     country: "Switzerland",
     focus: "Pilot partner",
@@ -172,6 +205,7 @@ export const lois: Loi[] = [
     partnerType: "University longevity medicine centre",
     named: false,
     kind: "university",
+    pathwayType: "new",
     side: "seller",
     country: "Switzerland",
     focus: "Validation",
@@ -182,6 +216,7 @@ export const lois: Loi[] = [
     partnerType: "Preventive health provider",
     named: false,
     kind: "provider",
+    pathwayType: "new",
     side: "seller",
     country: "Switzerland",
     focus: "Validation",

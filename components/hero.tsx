@@ -32,7 +32,7 @@ export function Hero() {
 
           <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[#6f6660] mb-8">
             Insurers and care providers agree a result, a check and a price. Sanafin writes the contract and runs the
-            check. For care that is reimbursed today, and for new care that is not yet.
+            check. For care reimbursed today, and for care not yet reimbursed.
           </p>
 
           <div className="flex flex-col items-center">

@@ -51,6 +51,7 @@ export function CTASection() {
                 <p className="mt-3 text-center text-[12px] text-[#6f6660]">Sent personally by the CEO · view-only link</p>
               </Reveal>
             </div>
+            <p className="mt-6 text-[11px] text-[#8a817b] md:absolute md:bottom-4 md:right-6 md:mt-0">AI-generated image</p>
           </div>
         </Settle>
       </div>

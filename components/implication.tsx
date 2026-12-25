@@ -1,9 +1,8 @@
 import { Reveal } from "@/components/reveal"
 import { Words } from "@/components/fx"
 
-// SPIN, step three: the implication. What paying for activity costs each party. Editorial
-// structure, no container and no hairlines, so it sits between the dark band and the split
-// without looking like either. Short on purpose: it should fit well inside one screen.
+// SPIN, step three: the implication. What paying for activity costs each party. A split: the three
+// costs on the left, one real-looking scene from the payer side on the right. Short on purpose: it should fit well inside one screen.
 
 const costs = [
   {
@@ -30,13 +29,30 @@ export function Implication() {
             <Words text="Money can't tell valuable care from merely billable care." />
           </h2>
         </Reveal>
-        <div className="mt-12 grid gap-8 sm:grid-cols-3 sm:gap-10">
-          {costs.map((c, i) => (
-            <Reveal key={c.who} delay={0.1 + i * 0.1}>
-              <p className="text-[13px] text-[#6f6660]">{c.who}</p>
-              <p className="mt-2 max-w-xs text-[17px] leading-snug text-[#1f1a17]">{c.text}</p>
-            </Reveal>
-          ))}
+        <div className="mt-12 grid items-center gap-10 md:grid-cols-[1fr_1.1fr] md:gap-14">
+          <div className="grid gap-8">
+            {costs.map((c, i) => (
+              <Reveal key={c.who} delay={0.1 + i * 0.1}>
+                <p className="text-[13px] text-[#6f6660]">{c.who}</p>
+                <p className="mt-2 max-w-md text-[19px] leading-snug text-[#1f1a17]">{c.text}</p>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal delay={0.15}>
+            <figure>
+              <div className="overflow-hidden rounded-[24px] bg-[#f5f1ed]">
+                <img
+                  src="/media/implication-insurer.webp"
+                  alt="Two colleagues at a health insurer's office reading printed claims statements together"
+                  width={1400}
+                  height={1056}
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="mt-3 text-[12px] text-[#8a817b]">Who pays decides what gets done. AI-generated image.</figcaption>
+            </figure>
+          </Reveal>
         </div>
       </div>
     </section>
