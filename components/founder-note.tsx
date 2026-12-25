@@ -32,11 +32,11 @@ export function FounderNote() {
             <div className="max-w-2xl md:py-6">
               <p className="text-[13px] text-[#6f6660]">Our mission</p>
               <h2 id="founder-note-title" className="mt-3 font-display text-2xl leading-snug text-balance text-[#1f1a17] sm:text-3xl md:text-[2.2rem] md:leading-[1.2]">
-                Every franc of care paid for the result it brings.
+                Care paid for the results it brings, in every health system.
               </h2>
               <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-[#6f6660]">
-                Care is paid for what is done. We write the contracts that pay for what works: a result both sides agree
-                on, checked by an independent party, paid when it is reached.
+                Today care is paid only for what is done. We write contracts that add a result both sides agree on,
+                checked by an independent party, paid when it is reached.
               </p>
               <ul className="mt-7 max-w-xl divide-y divide-[#e6dfd8] border-y border-[#e6dfd8]">
                 {milestones.map((m) => (
