@@ -7,12 +7,12 @@ import { Words } from "@/components/fx"
 
 const costs = [
   {
-    who: "Insurers",
+    who: "Insurers and public payers",
     text: "Pay full price for care that does not work. Premiums keep rising, and the only tool is to pay less for everything.",
   },
   {
-    who: "Care providers",
-    text: "Earn nothing more when patients get healthier. A new treatment that works can wait years for reimbursement, or never get it.",
+    who: "Clinics, digital health, medtech, pharma",
+    text: "Clinics earn nothing more when patients get healthier. A new product that works can wait years for reimbursement, or never get it.",
   },
   {
     who: "Patients",

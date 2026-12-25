@@ -46,7 +46,7 @@ const groups = [
     faqs: [
       {
         q: "Who counts as a care provider here?",
-        a: "Anyone who delivers care and can show a result: clinics, hospitals, digital health companies, drug and device makers. If fee-for-service does not pay you for the outcomes you deliver, a Sanafin contract can. If your product is new and not reimbursed yet, a contract with an insurer that pays on results is a way into the market.",
+        a: "Anyone who delivers care and can show a result: clinics, hospitals and physician networks on one side, digital health ventures, medtech and pharmaceutical companies on the other. If fee-for-service does not pay you for the outcomes you deliver, a Sanafin contract can. If your product is new and not reimbursed yet, a contract with an insurer that pays on results is a way into the market.",
       },
       {
         q: "What does Sanafin cost?",

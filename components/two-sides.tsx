@@ -11,21 +11,37 @@ const sides = [
   {
     id: "buyers",
     who: "If you pay for care",
-    examples: "Health insurers, employers, public payers",
     reasons: [
-      "Spend less over the years, because better care means fewer complications.",
-      "Stop paying full price for care that does not deliver.",
-      "Try a new treatment without carrying the whole risk if it fails.",
+      {
+        text: "Spend less over the years, because better care means fewer complications.",
+        who: "Health insurers, basic and supplementary",
+      },
+      {
+        text: "Stop paying full price for care that does not deliver.",
+        who: "Insurers, cantons and other public payers",
+      },
+      {
+        text: "Try a new treatment without carrying the whole risk if it fails.",
+        who: "Insurers' innovation teams, employers, pension and accident funds",
+      },
     ],
   },
   {
     id: "sellers",
     who: "If you deliver care",
-    examples: "Clinics, hospitals, digital health, drug and device makers",
     reasons: [
-      "Get paid for the outcomes you deliver, which fee-for-service does not reward today.",
-      "Bring a new product or service to market, paid when it works.",
-      "Show payers a result they can check, not a brochure.",
+      {
+        text: "Get paid for the outcomes you deliver, which fee-for-service does not reward today.",
+        who: "Clinics, hospitals, physician networks, care programmes",
+      },
+      {
+        text: "Bring a new product or service to market, paid when it works.",
+        who: "Digital health ventures, medtech, pharmaceutical companies",
+      },
+      {
+        text: "Show payers a result they can check, not a brochure.",
+        who: "Anyone on this side",
+      },
     ],
   },
 ] as const
@@ -64,11 +80,11 @@ export function TwoSides() {
               {sides.map((s, i) => (
                 <Reveal key={s.id} delay={0.1 + i * 0.12}>
                   <h3 className="text-lg font-medium text-[#1f1a17]">{s.who}</h3>
-                  <p className="mt-1 text-[13px] text-[#6f6660]">{s.examples}</p>
-                  <ul className="mt-5 divide-y divide-[#ece7e2] border-y border-[#ece7e2]">
+                  <ul className="mt-4 divide-y divide-[#ece7e2] border-y border-[#ece7e2]">
                     {s.reasons.map((r) => (
-                      <li key={r} className="py-3 text-[15px] leading-snug text-[#1f1a17]">
-                        {r}
+                      <li key={r.text} className="py-3.5">
+                        <p className="text-[15px] leading-snug text-[#1f1a17]">{r.text}</p>
+                        <p className="mt-1 text-[13px] text-[#6f6660]">{r.who}</p>
                       </li>
                     ))}
                   </ul>
